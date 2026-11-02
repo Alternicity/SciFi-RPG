@@ -7,12 +7,8 @@ from world.character_placement import place_character_in_sublocation
 from world.scenarios.setup_tc4_helpers import apply_gang_percept_overrides
 from social.setup_social import generate_social_network
 from objects.unique_objects import GoldPlatedPistol
-
-from objects.furniture import CafeChair
 from objects.furniture import Chair
-
 from objects.expensive_furniture import ExpensiveDesk
-from augment.augmentLocations import add_office_furniture
 from social.social_utils import link_relationship, create_social_group
 from world.scenarios.setup_tc4_helpers import select_tc4_gang
 from world.scenarios.setup_tcX_helpers import register_scenario_npc
@@ -233,7 +229,7 @@ def setup_tc4_world(all_characters):
     print("[TC4 CAPTAINS]", [c.name for c in captains])
     print("[TC4 MEETING_GROUP]", [n.name for n in meeting_group])
 
-    generate_social_network(meeting_group)
+    generate_social_network(meeting_group, label="TC4")
 
     for npc in meeting_attendees:
 

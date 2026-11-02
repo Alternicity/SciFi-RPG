@@ -13,6 +13,7 @@ from city_vars import HOMELESS_RATE
 from create.create_game_state import get_game_state
 from world.character_placement import place_character
 game_state = get_game_state()
+from social.kinship import assign_parent_links
 
 @dataclass
 class Family:
@@ -20,6 +21,7 @@ class Family:
     family_name: str
     members: List[Character] = field(default_factory=list)
     home: Optional['Location'] = None
+    founders: list[Character] = field(default_factory=list)#cool idea
 
     @property
     def adults(self) -> List['Character']:
@@ -105,18 +107,7 @@ def assign_families_and_homes(game_state):#only call once
 
     # 1. Group by family name
 
-    #new block, is this the righ place for this?
     families_by_key: Dict[tuple, Family] = {}
-
-    """ for idx, char in enumerate(all_characters):
-        family_name = getattr(char, "family_name", None)
-        ...
-        if char.race is None or char.region is None:
-            family_key = (
-                family_name.strip().lower(),
-                "__no_race",
-                f"__idx_{idx}",
-            ) """
 
     #enforce homelessness
 
@@ -124,10 +115,9 @@ def assign_families_and_homes(game_state):#only call once
         if not getattr(c, "family_name", None):
             print(f"[FAMILY-DEBUG] Missing family_name → {c.name} ({type(c)})") """#seems unlikely to fire
 
-    for char in all_characters:#3rd loop over all_characters
+    for char in all_characters:
         family_name = getattr(char, "family_name", None)
 
-        # Skip characters with missing or blank family_name
         if not family_name or not family_name.strip():
             continue
 
@@ -137,47 +127,32 @@ def assign_families_and_homes(game_state):#only call once
         # Region is unhashable; use a stable string key instead.
         region = getattr(region_obj, "name", None) if region_obj is not None else None
 
-        # Family identity is (name, race, region).
-        # A missing race/region falls back to a unique key so the character
-        # still gets a singleton Family rather than colliding with others.
 
-        for idx, char in enumerate(all_characters):
-            if race is None or region is None:
-                #If char.id is not consistently set on all NPCs, this branch will AttributeError for any character with a missing race or region.
-                family_key = (
-                    family_name.strip().lower(),
-                    f"__no_race_{char.id}",
-                    f"__no_region_{char.id}",
-                )
-            else:
-                family_key = (family_name.strip().lower(), race, region)
-
+        if race is None or region is None:
+            family_key = (
+                family_name.strip().lower(),
+                f"__no_race_{char.id}",
+                f"__no_region_{char.id}",
+            )
+        else:
+            family_key = (family_name.strip().lower(), race, region)
+        
         family = families_by_key.setdefault(
             family_key,
             Family(family_name=family_name)
         )
         family.add_member(char)
         char.family = family
-
+        
+        
     debug_print(None, f"[FAMILY] Grouped {len(families_by_key)} family family_names.", "family")
 
     families_list = list(families_by_key.values())
 
-    # TEMP diagnostic — remove after verifying family scalar seeding
-    """ multi = [f for f in families_list if len(f.members) >= 2]
-    print(f"[FAMILY-VERIFY] {len(multi)} families have ≥2 members (of {len(families_list)} total)")
-    if multi:
-        fam = multi[0]
-        m0, m1 = fam.members[0], fam.members[1]
-        r = m0.social_memory.peek_relation(m1)
-        if r is not None:
-            print(f"[FAMILY-VERIFY] {m0.name} -> {m1.name} | type: {r.current_type} | familiarity: {r.familiarity} | trust: {r.trust}") """
-
-
+    for fam in families_list:
+        assign_parent_links(fam)
     random.shuffle(families_list)
 
-
-    
     # 2. Enforce homelessness
 
     num_forced_homeless = max(#edited

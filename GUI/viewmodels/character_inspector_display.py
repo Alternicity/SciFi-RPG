@@ -1,12 +1,12 @@
 # GUI/viewmodels/character_inspector_display.py
 from dataclasses import dataclass, field
 from status import get_primary_status_display
+from social.social_phrases import phrase_for_relation
 
 @dataclass
 class InspectorSection:
     label: str
     value: str
-
 
 @dataclass
 class CharacterInspectorViewModel:
@@ -17,7 +17,6 @@ class CharacterInspectorViewModel:
 def get_character_inspector_data(npc, observer=None):
     """
     Pure data assembly for the NPC inspector (right panel).
-
     Semantic percept -> labeled sections. Rendering is the caller's job.
     """
     percept = npc.get_percept_data(observer=observer)
@@ -77,11 +76,19 @@ def get_character_inspector_data(npc, observer=None):
         rel = observer.social_memory.relations.get(npc.id)
 
     if rel:
+        phrase = None
+        if observer is not None:
+            phrase = phrase_for_relation(observer, npc)
+
+        relation_value = rel.current_type
+        if phrase:
+            relation_value = f"{rel.current_type} ({phrase})"
+
         sections.append(InspectorSection(
             label="Relation",
-            value=rel.current_type,
+            value=relation_value,
         ))
-        # Only show scalars if familiarity is above some threshold
+
         if rel.familiarity >= 3:
             sections.append(InspectorSection(
                 label="Trust",
@@ -91,6 +98,7 @@ def get_character_inspector_data(npc, observer=None):
                 label="Affection",
                 value=f"{rel.affection}  Fear: {rel.fear}",
             ))
+
         if rel.past_types:
             sections.append(InspectorSection(
                 label="Previously",
@@ -98,6 +106,7 @@ def get_character_inspector_data(npc, observer=None):
             ))
     else:
         sections.append(InspectorSection(label="Relation", value="unknown"))
+
 
     status_text = get_primary_status_display(npc)
     sections.append(InspectorSection(label="Status", value=str(status_text)))

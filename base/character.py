@@ -22,6 +22,7 @@ class Character(PerceptibleMixin, CharacterBase):
         region,
         location,
         sublocation=None,
+        age=25,
         is_player=False,
         ai=None,
 
@@ -60,6 +61,11 @@ class Character(PerceptibleMixin, CharacterBase):
         self.region = region
         self.location = location
         self.sublocation = None
+
+        self.age = age
+        self.parents: list["Character"] = []
+        self.children: list["Character"] = []
+
 
         self.placement_locked = False #TC npc variable
         self.current_destination = location

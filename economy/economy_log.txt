@@ -151232,3 +151232,3267 @@ FACTORY: Hannival Factory (downtown)
   Supplier: Quovor Cong Powerplant (downtown)
   Employees: 0
   Resources: {}
+[SEED] Factory SilverFruit Holdings Factory (northville) ore=50
+[SEED] Factory Nutzen Functions Factory (northville) ore=50
+[SEED] Factory Nutzen Functions Factory (southville) ore=50
+[SEED] Factory SilverFruit Holdings Factory (southville) ore=50
+[SEED] Factory Wenscroft Factor Factory (easternhole) ore=50
+[SEED] Factory Yapesh Kryptzen Factory (easternhole) ore=50
+[SEED] Factory Openziela gmBh Factory (easternhole) ore=50
+[SEED] Factory Nutzen Functions Factory (westborough) ore=50
+[SEED] Factory Quarkz gmBh Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Wenscroft Factor Powerplant (northville)
+  Workers: 0
+POWERPLANT: Quovor Mind Powerplant (southville)
+  Workers: 0
+POWERPLANT: Quarkz gmBh Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Openziela gmBh Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (downtown)
+  Workers: 0
+FACTORY: SilverFruit Holdings Factory (northville)
+  Supplier: Wenscroft Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Functions Factory (northville)
+  Supplier: Wenscroft Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Functions Factory (southville)
+  Supplier: Quovor Mind Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: SilverFruit Holdings Factory (southville)
+  Supplier: Quovor Mind Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft Factor Factory (easternhole)
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Kryptzen Factory (easternhole)
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Openziela gmBh Factory (easternhole)
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Functions Factory (westborough)
+  Supplier: Openziela gmBh Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Quarkz gmBh Factory (downtown)
+  Supplier: Hannival Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Rossi's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:The Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:SilverFruit Holdings Factory (northville)
+  Type: Factory
+  Owner: SilverFruit Holdings
+  Powered: False
+  Supplier: Wenscroft Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Nutzen Functions Factory (northville)
+  Type: Factory
+  Owner: Nutzen Functions
+  Powered: False
+  Supplier: Wenscroft Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Santos's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quovor Mind Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quovor Mind Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Nutzen Functions Factory (southville)
+  Type: Factory
+  Owner: Nutzen Functions
+  Powered: False
+  Supplier: Quovor Mind Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:SilverFruit Holdings Factory (southville)
+  Type: Factory
+  Owner: SilverFruit Holdings
+  Powered: False
+  Supplier: Quovor Mind Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Wenscroft Factor Factory (easternhole)
+  Type: Factory
+  Owner: Wenscroft Factor
+  Powered: False
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Yapesh Kryptzen Factory (easternhole)
+  Type: Factory
+  Owner: Yapesh Kryptzen
+  Powered: False
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Openziela gmBh Factory (easternhole)
+  Type: Factory
+  Owner: Openziela gmBh
+  Powered: False
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Berg's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:The Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quarkz gmBh Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Esposito's Western Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Openziela gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Nutzen Functions Factory (westborough)
+  Type: Factory
+  Owner: Nutzen Functions
+  Powered: False
+  Supplier: Openziela gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:The Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Openziela gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Holm's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Quarkz gmBh Factory (downtown)
+  Type: Factory
+  Owner: Quarkz gmBh
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory YaenSkitz gmBh Factory (northville) ore=50
+[SEED] Factory Separate Functions Factory (northville) ore=50
+[SEED] Factory Wenscroft Fields Factory (southville) ore=50
+[SEED] Factory LigaSao Kryptzen Factory (southville) ore=50
+[SEED] Factory Hannival Factory (easternhole) ore=50
+[SEED] Factory Quarkz Designs Factory (easternhole) ore=50
+[SEED] Factory YaenSkitz gmBh Factory (easternhole) ore=50
+[SEED] Factory Quovor Functions Factory (westborough) ore=50
+[SEED] Factory Quovor Functions Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Saber Designs Powerplant (northville)
+  Workers: 0
+POWERPLANT: Openziela Imports Powerplant (southville)
+  Workers: 0
+POWERPLANT: LigaSao Kryptzen Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Rex Nier Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Quarkz Designs Powerplant (downtown)
+  Workers: 0
+FACTORY: YaenSkitz gmBh Factory (northville)
+  Supplier: Saber Designs Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Separate Functions Factory (northville)
+  Supplier: Saber Designs Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft Fields Factory (southville)
+  Supplier: Openziela Imports Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: LigaSao Kryptzen Factory (southville)
+  Supplier: Openziela Imports Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole)
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Quarkz Designs Factory (easternhole)
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: YaenSkitz gmBh Factory (easternhole)
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Quovor Functions Factory (westborough)
+  Supplier: Rex Nier Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Quovor Functions Factory (downtown)
+  Supplier: Quarkz Designs Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Giordano's Breezy Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Saber Designs Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Little Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Saber Designs Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:YaenSkitz gmBh Factory (northville)
+  Type: Factory
+  Owner: YaenSkitz gmBh
+  Powered: False
+  Supplier: Saber Designs Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Separate Functions Factory (northville)
+  Type: Factory
+  Owner: Separate Functions
+  Powered: False
+  Supplier: Saber Designs Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Dubois's Dusty Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Openziela Imports Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Openziela Imports Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Wenscroft Fields Factory (southville)
+  Type: Factory
+  Owner: Wenscroft Fields
+  Powered: False
+  Supplier: Openziela Imports Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:LigaSao Kryptzen Factory (southville)
+  Type: Factory
+  Owner: LigaSao Kryptzen
+  Powered: False
+  Supplier: Openziela Imports Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Quarkz Designs Factory (easternhole)
+  Type: Factory
+  Owner: Quarkz Designs
+  Powered: False
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:YaenSkitz gmBh Factory (easternhole)
+  Type: Factory
+  Owner: YaenSkitz gmBh
+  Powered: False
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Kennedy's Hollow Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: LigaSao Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Moreno's Western Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Rex Nier Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Quovor Functions Factory (westborough)
+  Type: Factory
+  Owner: Quovor Functions
+  Powered: False
+  Supplier: Rex Nier Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Little Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Rex Nier Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Malhotra's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quarkz Designs Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Quovor Functions Factory (downtown)
+  Type: Factory
+  Owner: Quovor Functions
+  Powered: False
+  Supplier: Quarkz Designs Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quarkz Designs Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory HiFractions Holdings Factory (northville) ore=50
+[SEED] Factory HiFractions Holdings Factory (northville) 2 ore=50
+[SEED] Factory Pika Holdings Factory (southville) ore=50
+[SEED] Factory Polemic Designs Factory (southville) ore=50
+[SEED] Factory Hannival Factory (easternhole) ore=50
+[SEED] Factory Pika Holdings Factory (easternhole) ore=50
+[SEED] Factory Rex Functions Factory (easternhole) ore=50
+[SEED] Factory Rex Functions Factory (westborough) ore=50
+[SEED] Factory Symantic gmBh Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: ImperaFold Holdings Powerplant (northville)
+  Workers: 0
+POWERPLANT: Separate Factor Powerplant (southville)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Polemic Designs Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Separate Factor Powerplant (downtown)
+  Workers: 0
+FACTORY: HiFractions Holdings Factory (northville)
+  Supplier: ImperaFold Holdings Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: HiFractions Holdings Factory (northville) 2
+  Supplier: ImperaFold Holdings Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pika Holdings Factory (southville)
+  Supplier: Separate Factor Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Polemic Designs Factory (southville)
+  Supplier: Separate Factor Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pika Holdings Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Rex Functions Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Rex Functions Factory (westborough)
+  Supplier: Polemic Designs Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Symantic gmBh Factory (downtown)
+  Supplier: Separate Factor Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Becker's Breezy Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Holdings Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:The Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Holdings Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:HiFractions Holdings Factory (northville)
+  Type: Factory
+  Owner: HiFractions Holdings
+  Powered: False
+  Supplier: ImperaFold Holdings Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:HiFractions Holdings Factory (northville) 2
+  Type: Factory
+  Owner: HiFractions Holdings
+  Powered: False
+  Supplier: ImperaFold Holdings Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Karlsson's Southern Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Separate Factor Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Separate Factor Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Pika Holdings Factory (southville)
+  Type: Factory
+  Owner: Pika Holdings
+  Powered: False
+  Supplier: Separate Factor Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Polemic Designs Factory (southville)
+  Type: Factory
+  Owner: Polemic Designs
+  Powered: False
+  Supplier: Separate Factor Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Pika Holdings Factory (easternhole)
+  Type: Factory
+  Owner: Pika Holdings
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Rex Functions Factory (easternhole)
+  Type: Factory
+  Owner: Rex Functions
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Gallagher's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Michel's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Polemic Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Rex Functions Factory (westborough)
+  Type: Factory
+  Owner: Rex Functions
+  Powered: False
+  Supplier: Polemic Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Old Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Polemic Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Klein's Central Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Separate Factor Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Symantic gmBh Factory (downtown)
+  Type: Factory
+  Owner: Symantic gmBh
+  Powered: False
+  Supplier: Separate Factor Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:The Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Separate Factor Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Saber Designs Factory (northville) ore=50
+[SEED] Factory Smetz Nier Factory (northville) ore=50
+[SEED] Factory Smetz Nier Factory (southville) ore=50
+[SEED] Factory Hannival Factory (southville) ore=50
+[SEED] Factory Polemic Factor Factory (easternhole) ore=50
+[SEED] Factory Hannival Factory (easternhole) ore=50
+[SEED] Factory Saber Designs Factory (easternhole) ore=50
+[SEED] Factory YaenSkitz gmBh Factory (westborough) ore=50
+[SEED] Factory Xenobii Kryptzen Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Hannival Powerplant (northville)
+  Workers: 0
+POWERPLANT: Xenobii Kryptzen Powerplant (southville)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Polemic Factor Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (downtown)
+  Workers: 0
+FACTORY: Saber Designs Factory (northville)
+  Supplier: Hannival Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Smetz Nier Factory (northville)
+  Supplier: Hannival Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Smetz Nier Factory (southville)
+  Supplier: Xenobii Kryptzen Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (southville)
+  Supplier: Xenobii Kryptzen Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Polemic Factor Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Saber Designs Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: YaenSkitz gmBh Factory (westborough)
+  Supplier: Polemic Factor Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Xenobii Kryptzen Factory (downtown)
+  Supplier: Hannival Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Exorion's Northern Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:The Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Saber Designs Factory (northville)
+  Type: Factory
+  Owner: Saber Designs
+  Powered: False
+  Supplier: Hannival Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Smetz Nier Factory (northville)
+  Type: Factory
+  Owner: Smetz Nier
+  Powered: False
+  Supplier: Hannival Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Chandra's Dusty Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Xenobii Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Xenobii Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Smetz Nier Factory (southville)
+  Type: Factory
+  Owner: Smetz Nier
+  Powered: False
+  Supplier: Xenobii Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Hannival Factory (southville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Xenobii Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Polemic Factor Factory (easternhole)
+  Type: Factory
+  Owner: Polemic Factor
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Saber Designs Factory (easternhole)
+  Type: Factory
+  Owner: Saber Designs
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Patel's Eastern Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Liu's Western Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Polemic Factor Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:YaenSkitz gmBh Factory (westborough)
+  Type: Factory
+  Owner: YaenSkitz gmBh
+  Powered: False
+  Supplier: Polemic Factor Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Polemic Factor Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Ghafouri's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Xenobii Kryptzen Factory (downtown)
+  Type: Factory
+  Owner: Xenobii Kryptzen
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:New Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Hannival Factory (northville) ore=50
+[SEED] Factory Pyraxi Imports Factory (northville) ore=50
+[SEED] Factory Podnac Factor Factory (southville) ore=50
+[SEED] Factory ImperaFold Mind Factory (southville) ore=50
+[SEED] Factory Hannival Factory (easternhole) ore=50
+[SEED] Factory Hannival Factory (easternhole) 2 ore=50
+[SEED] Factory HiFractions Fields Factory (easternhole) ore=50
+[SEED] Factory Yapesh Fields Factory (westborough) ore=50
+[SEED] Factory Hannival Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Quovor Kryptzen Powerplant (northville)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (southville)
+  Workers: 0
+POWERPLANT: ImperaFold Mind Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Yapesh Fields Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Skyflex Holdings Powerplant (downtown)
+  Workers: 0
+FACTORY: Hannival Factory (northville)
+  Supplier: Quovor Kryptzen Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pyraxi Imports Factory (northville)
+  Supplier: Quovor Kryptzen Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Podnac Factor Factory (southville)
+  Supplier: Hannival Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Mind Factory (southville)
+  Supplier: Hannival Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole)
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole) 2
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: HiFractions Fields Factory (easternhole)
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Fields Factory (westborough)
+  Supplier: Yapesh Fields Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (downtown)
+  Supplier: Skyflex Holdings Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Martinez's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quovor Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:The Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quovor Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Hannival Factory (northville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Quovor Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Pyraxi Imports Factory (northville)
+  Type: Factory
+  Owner: Pyraxi Imports
+  Powered: False
+  Supplier: Quovor Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Murphy's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Little Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Podnac Factor Factory (southville)
+  Type: Factory
+  Owner: Podnac Factor
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:ImperaFold Mind Factory (southville)
+  Type: Factory
+  Owner: ImperaFold Mind
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole) 2
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:HiFractions Fields Factory (easternhole)
+  Type: Factory
+  Owner: HiFractions Fields
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Cohen's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Zhang's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Fields Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Yapesh Fields Factory (westborough)
+  Type: Factory
+  Owner: Yapesh Fields
+  Powered: False
+  Supplier: Yapesh Fields Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Little Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Fields Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Nakamura's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Skyflex Holdings Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Hannival Factory (downtown)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Skyflex Holdings Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Skyflex Holdings Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Tenebrousi gmBh Factory (northville) ore=50
+[SEED] Factory Yapesh gmBh Factory (northville) ore=50
+[SEED] Factory Nutzen Functions Factory (southville) ore=50
+[SEED] Factory Yapesh gmBh Factory (southville) ore=50
+[SEED] Factory Nutzen Functions Factory (easternhole) ore=50
+[SEED] Factory Nutzen Functions Factory (easternhole) 2 ore=50
+[SEED] Factory Proper gmBh Factory (easternhole) ore=50
+[SEED] Factory Hypi Mind Factory (westborough) ore=50
+[SEED] Factory Yapesh gmBh Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Saber Kryptzen Powerplant (northville)
+  Workers: 0
+POWERPLANT: Symantic Cong Powerplant (southville)
+  Workers: 0
+POWERPLANT: GeoXanitca Designs Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: GeoXanitca Designs Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Hypi Mind Powerplant (downtown)
+  Workers: 0
+FACTORY: Tenebrousi gmBh Factory (northville)
+  Supplier: Saber Kryptzen Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh gmBh Factory (northville)
+  Supplier: Saber Kryptzen Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Functions Factory (southville)
+  Supplier: Symantic Cong Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh gmBh Factory (southville)
+  Supplier: Symantic Cong Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Functions Factory (easternhole)
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Functions Factory (easternhole) 2
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Proper gmBh Factory (easternhole)
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hypi Mind Factory (westborough)
+  Supplier: GeoXanitca Designs Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh gmBh Factory (downtown)
+  Supplier: Hypi Mind Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Petersen's Breezy Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Saber Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:The Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Saber Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Tenebrousi gmBh Factory (northville)
+  Type: Factory
+  Owner: Tenebrousi gmBh
+  Powered: False
+  Supplier: Saber Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Yapesh gmBh Factory (northville)
+  Type: Factory
+  Owner: Yapesh gmBh
+  Powered: False
+  Supplier: Saber Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Rahmani's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Symantic Cong Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:New Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Symantic Cong Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Nutzen Functions Factory (southville)
+  Type: Factory
+  Owner: Nutzen Functions
+  Powered: False
+  Supplier: Symantic Cong Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Yapesh gmBh Factory (southville)
+  Type: Factory
+  Owner: Yapesh gmBh
+  Powered: False
+  Supplier: Symantic Cong Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Nutzen Functions Factory (easternhole)
+  Type: Factory
+  Owner: Nutzen Functions
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Nutzen Functions Factory (easternhole) 2
+  Type: Factory
+  Owner: Nutzen Functions
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Proper gmBh Factory (easternhole)
+  Type: Factory
+  Owner: Proper gmBh
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Rizzo's Eastern Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Lindstrom's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Hypi Mind Factory (westborough)
+  Type: Factory
+  Owner: Hypi Mind
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Little Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: GeoXanitca Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Roux's Central Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hypi Mind Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Yapesh gmBh Factory (downtown)
+  Type: Factory
+  Owner: Yapesh gmBh
+  Powered: False
+  Supplier: Hypi Mind Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:New Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hypi Mind Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Jybta Holdings Factory (northville) ore=50
+[SEED] Factory Tenebrousi Fields Factory (northville) ore=50
+[SEED] Factory Hannival Factory (southville) ore=50
+[SEED] Factory Tenebrousi Fields Factory (southville) ore=50
+[SEED] Factory Pika Functions Factory (easternhole) ore=50
+[SEED] Factory Final Kryptzen Factory (easternhole) ore=50
+[SEED] Factory Pika Functions Factory (easternhole) 2 ore=50
+[SEED] Factory Pyraxi gmBh Factory (westborough) ore=50
+[SEED] Factory Pyraxi gmBh Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Proper Cong Powerplant (northville)
+  Workers: 0
+POWERPLANT: Final Kryptzen Powerplant (southville)
+  Workers: 0
+POWERPLANT: Final Kryptzen Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Rex Imports Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Tenebrousi Fields Powerplant (downtown)
+  Workers: 0
+FACTORY: Jybta Holdings Factory (northville)
+  Supplier: Proper Cong Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Tenebrousi Fields Factory (northville)
+  Supplier: Proper Cong Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (southville)
+  Supplier: Final Kryptzen Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Tenebrousi Fields Factory (southville)
+  Supplier: Final Kryptzen Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pika Functions Factory (easternhole)
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Final Kryptzen Factory (easternhole)
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pika Functions Factory (easternhole) 2
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pyraxi gmBh Factory (westborough)
+  Supplier: Rex Imports Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pyraxi gmBh Factory (downtown)
+  Supplier: Tenebrousi Fields Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Akiyama's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Proper Cong Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Little Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Proper Cong Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Jybta Holdings Factory (northville)
+  Type: Factory
+  Owner: Jybta Holdings
+  Powered: False
+  Supplier: Proper Cong Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Tenebrousi Fields Factory (northville)
+  Type: Factory
+  Owner: Tenebrousi Fields
+  Powered: False
+  Supplier: Proper Cong Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Zimmermann's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Little Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Hannival Factory (southville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Tenebrousi Fields Factory (southville)
+  Type: Factory
+  Owner: Tenebrousi Fields
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Pika Functions Factory (easternhole)
+  Type: Factory
+  Owner: Pika Functions
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Final Kryptzen Factory (easternhole)
+  Type: Factory
+  Owner: Final Kryptzen
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Pika Functions Factory (easternhole) 2
+  Type: Factory
+  Owner: Pika Functions
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Singh's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:New Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Final Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Wilson's Western Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Rex Imports Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Pyraxi gmBh Factory (westborough)
+  Type: Factory
+  Owner: Pyraxi gmBh
+  Powered: False
+  Supplier: Rex Imports Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:New Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Rex Imports Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Zheng's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Tenebrousi Fields Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Pyraxi gmBh Factory (downtown)
+  Type: Factory
+  Owner: Pyraxi gmBh
+  Powered: False
+  Supplier: Tenebrousi Fields Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:The Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Tenebrousi Fields Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Pika gmBh Factory (northville) ore=50
+[SEED] Factory Saber gmBh Factory (northville) ore=50
+[SEED] Factory Smetz gmBh Factory (southville) ore=50
+[SEED] Factory Tenebrousi Mind Factory (southville) ore=50
+[SEED] Factory Hannival Factory (easternhole) ore=50
+[SEED] Factory Separate gmBh Factory (easternhole) ore=50
+[SEED] Factory Yapesh Designs Factory (easternhole) ore=50
+[SEED] Factory Sunbeam Holdings Factory (westborough) ore=50
+[SEED] Factory Pika gmBh Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Xofila Factor Powerplant (northville)
+  Workers: 0
+POWERPLANT: Quovor Nier Powerplant (southville)
+  Workers: 0
+POWERPLANT: Quovor Nier Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Separate gmBh Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Smetz gmBh Powerplant (downtown)
+  Workers: 0
+FACTORY: Pika gmBh Factory (northville)
+  Supplier: Xofila Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Saber gmBh Factory (northville)
+  Supplier: Xofila Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Smetz gmBh Factory (southville)
+  Supplier: Quovor Nier Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Tenebrousi Mind Factory (southville)
+  Supplier: Quovor Nier Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole)
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Separate gmBh Factory (easternhole)
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Designs Factory (easternhole)
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Sunbeam Holdings Factory (westborough)
+  Supplier: Separate gmBh Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pika gmBh Factory (downtown)
+  Supplier: Smetz gmBh Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Yajnavalkya's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Xofila Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Old Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Xofila Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Pika gmBh Factory (northville)
+  Type: Factory
+  Owner: Pika gmBh
+  Powered: False
+  Supplier: Xofila Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Saber gmBh Factory (northville)
+  Type: Factory
+  Owner: Saber gmBh
+  Powered: False
+  Supplier: Xofila Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Esfahani's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quovor Nier Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:New Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quovor Nier Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Smetz gmBh Factory (southville)
+  Type: Factory
+  Owner: Smetz gmBh
+  Powered: False
+  Supplier: Quovor Nier Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Tenebrousi Mind Factory (southville)
+  Type: Factory
+  Owner: Tenebrousi Mind
+  Powered: False
+  Supplier: Quovor Nier Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Separate gmBh Factory (easternhole)
+  Type: Factory
+  Owner: Separate gmBh
+  Powered: False
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Yapesh Designs Factory (easternhole)
+  Type: Factory
+  Owner: Yapesh Designs
+  Powered: False
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Mohammadi's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quovor Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Harris's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Separate gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Sunbeam Holdings Factory (westborough)
+  Type: Factory
+  Owner: Sunbeam Holdings
+  Powered: False
+  Supplier: Separate gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Little Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Separate gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Gallagher's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Smetz gmBh Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Pika gmBh Factory (downtown)
+  Type: Factory
+  Owner: Pika gmBh
+  Powered: False
+  Supplier: Smetz gmBh Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:New Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Smetz gmBh Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Xen Nier Factory (northville) ore=50
+[SEED] Factory Yapesh Factor Factory (northville) ore=50
+[SEED] Factory Hannival Factory (southville) ore=50
+[SEED] Factory Trendzi Kryptzen Factory (southville) ore=50
+[SEED] Factory Hannival Factory (easternhole) ore=50
+[SEED] Factory Nifferons Cong Factory (easternhole) ore=50
+[SEED] Factory ImperaFold Functions Factory (easternhole) ore=50
+[SEED] Factory Rex Cong Factory (westborough) ore=50
+[SEED] Factory ImperaFold Functions Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Yapesh Factor Powerplant (northville)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (southville)
+  Workers: 0
+POWERPLANT: Xen Nier Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: ImperaFold Functions Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Polemic Imports Powerplant (downtown)
+  Workers: 0
+FACTORY: Xen Nier Factory (northville)
+  Supplier: Yapesh Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Factor Factory (northville)
+  Supplier: Yapesh Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (southville)
+  Supplier: Hannival Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Trendzi Kryptzen Factory (southville)
+  Supplier: Hannival Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (easternhole)
+  Supplier: Xen Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nifferons Cong Factory (easternhole)
+  Supplier: Xen Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Functions Factory (easternhole)
+  Supplier: Xen Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Rex Cong Factory (westborough)
+  Supplier: ImperaFold Functions Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Functions Factory (downtown)
+  Supplier: Polemic Imports Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Ashvini's Breezy Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Little Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Xen Nier Factory (northville)
+  Type: Factory
+  Owner: Xen Nier
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Yapesh Factor Factory (northville)
+  Type: Factory
+  Owner: Yapesh Factor
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Weber's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Hannival Factory (southville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Trendzi Kryptzen Factory (southville)
+  Type: Factory
+  Owner: Trendzi Kryptzen
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Hannival Factory (easternhole)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Xen Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Nifferons Cong Factory (easternhole)
+  Type: Factory
+  Owner: Nifferons Cong
+  Powered: False
+  Supplier: Xen Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:ImperaFold Functions Factory (easternhole)
+  Type: Factory
+  Owner: ImperaFold Functions
+  Powered: False
+  Supplier: Xen Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Carvalho's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Xen Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Xen Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Ferreira's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Functions Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Rex Cong Factory (westborough)
+  Type: Factory
+  Owner: Rex Cong
+  Powered: False
+  Supplier: ImperaFold Functions Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Little Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Functions Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Wright's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Polemic Imports Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:ImperaFold Functions Factory (downtown)
+  Type: Factory
+  Owner: ImperaFold Functions
+  Powered: False
+  Supplier: Polemic Imports Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Polemic Imports Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Nutzen Imports Factory (northville) ore=50
+[SEED] Factory Nutzen Imports Factory (northville) 2 ore=50
+[SEED] Factory Skyflex gmBh Factory (southville) ore=50
+[SEED] Factory ImperaFold Mind Factory (southville) ore=50
+[SEED] Factory LigaSao Holdings Factory (easternhole) ore=50
+[SEED] Factory Smetz Designs Factory (easternhole) ore=50
+[SEED] Factory Smetz Designs Factory (easternhole) 2 ore=50
+[SEED] Factory ImperaFold Mind Factory (westborough) ore=50
+[SEED] Factory ImperaFold Mind Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Quarkz Mind Powerplant (northville)
+  Workers: 0
+POWERPLANT: LigaSao Holdings Powerplant (southville)
+  Workers: 0
+POWERPLANT: Symantic Kryptzen Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Rex Factor Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Symantic Kryptzen Powerplant (downtown)
+  Workers: 0
+FACTORY: Nutzen Imports Factory (northville)
+  Supplier: Quarkz Mind Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Imports Factory (northville) 2
+  Supplier: Quarkz Mind Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Skyflex gmBh Factory (southville)
+  Supplier: LigaSao Holdings Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Mind Factory (southville)
+  Supplier: LigaSao Holdings Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: LigaSao Holdings Factory (easternhole)
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Smetz Designs Factory (easternhole)
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Smetz Designs Factory (easternhole) 2
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Mind Factory (westborough)
+  Supplier: Rex Factor Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Mind Factory (downtown)
+  Supplier: Symantic Kryptzen Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Najafi's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quarkz Mind Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Old Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quarkz Mind Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Nutzen Imports Factory (northville)
+  Type: Factory
+  Owner: Nutzen Imports
+  Powered: False
+  Supplier: Quarkz Mind Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Nutzen Imports Factory (northville) 2
+  Type: Factory
+  Owner: Nutzen Imports
+  Powered: False
+  Supplier: Quarkz Mind Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Shah's Dusty Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: LigaSao Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Old Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: LigaSao Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Skyflex gmBh Factory (southville)
+  Type: Factory
+  Owner: Skyflex gmBh
+  Powered: False
+  Supplier: LigaSao Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:ImperaFold Mind Factory (southville)
+  Type: Factory
+  Owner: ImperaFold Mind
+  Powered: False
+  Supplier: LigaSao Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:LigaSao Holdings Factory (easternhole)
+  Type: Factory
+  Owner: LigaSao Holdings
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Smetz Designs Factory (easternhole)
+  Type: Factory
+  Owner: Smetz Designs
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Smetz Designs Factory (easternhole) 2
+  Type: Factory
+  Owner: Smetz Designs
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Jansen's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Old Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Ahmed's Borough Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Rex Factor Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:ImperaFold Mind Factory (westborough)
+  Type: Factory
+  Owner: ImperaFold Mind
+  Powered: False
+  Supplier: Rex Factor Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Old Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Rex Factor Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:David's Metro Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:ImperaFold Mind Factory (downtown)
+  Type: Factory
+  Owner: ImperaFold Mind
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Nutzen Factor Factory (northville) ore=50
+[SEED] Factory Yapesh Cong Factory (northville) ore=50
+[SEED] Factory Hannival Factory (southville) ore=50
+[SEED] Factory Hybrid Designs Factory (southville) ore=50
+[SEED] Factory HiFractions Holdings Factory (easternhole) ore=50
+[SEED] Factory Yapesh Cong Factory (easternhole) ore=50
+[SEED] Factory Yapesh Cong Factory (easternhole) 2 ore=50
+[SEED] Factory Quarkz Imports Factory (westborough) ore=50
+[SEED] Factory Quovor Designs Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Quovor Designs Powerplant (northville)
+  Workers: 0
+POWERPLANT: Wenscroft Kryptzen Powerplant (southville)
+  Workers: 0
+POWERPLANT: Wenscroft Kryptzen Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Separate Fields Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (downtown)
+  Workers: 0
+FACTORY: Nutzen Factor Factory (northville)
+  Supplier: Quovor Designs Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Cong Factory (northville)
+  Supplier: Quovor Designs Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (southville)
+  Supplier: Wenscroft Kryptzen Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hybrid Designs Factory (southville)
+  Supplier: Wenscroft Kryptzen Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: HiFractions Holdings Factory (easternhole)
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Cong Factory (easternhole)
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Cong Factory (easternhole) 2
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Quarkz Imports Factory (westborough)
+  Supplier: Separate Fields Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Quovor Designs Factory (downtown)
+  Supplier: Hannival Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Ahmadi's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quovor Designs Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quovor Designs Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Nutzen Factor Factory (northville)
+  Type: Factory
+  Owner: Nutzen Factor
+  Powered: False
+  Supplier: Quovor Designs Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Yapesh Cong Factory (northville)
+  Type: Factory
+  Owner: Yapesh Cong
+  Powered: False
+  Supplier: Quovor Designs Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Wright's Dusty Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Hannival Factory (southville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Hybrid Designs Factory (southville)
+  Type: Factory
+  Owner: Hybrid Designs
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:HiFractions Holdings Factory (easternhole)
+  Type: Factory
+  Owner: HiFractions Holdings
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Yapesh Cong Factory (easternhole)
+  Type: Factory
+  Owner: Yapesh Cong
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Yapesh Cong Factory (easternhole) 2
+  Type: Factory
+  Owner: Yapesh Cong
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Zheng's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft Kryptzen Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Patel's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Separate Fields Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Quarkz Imports Factory (westborough)
+  Type: Factory
+  Owner: Quarkz Imports
+  Powered: False
+  Supplier: Separate Fields Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Separate Fields Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Kim's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Quovor Designs Factory (downtown)
+  Type: Factory
+  Owner: Quovor Designs
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Little Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Pyraxi Nier Factory (northville) ore=50
+[SEED] Factory GeoXanitca Kryptzen Factory (northville) ore=50
+[SEED] Factory Skyflex Cong Factory (southville) ore=50
+[SEED] Factory GeoXanitca Kryptzen Factory (southville) ore=50
+[SEED] Factory LigaSao Fields Factory (easternhole) ore=50
+[SEED] Factory Saber Cong Factory (easternhole) ore=50
+[SEED] Factory ImperaFold Mind Factory (easternhole) ore=50
+[SEED] Factory ImperaFold Mind Factory (westborough) ore=50
+[SEED] Factory Saber Cong Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: GeoXanitca Kryptzen Powerplant (northville)
+  Workers: 0
+POWERPLANT: Saber Cong Powerplant (southville)
+  Workers: 0
+POWERPLANT: Pyraxi Nier Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: ImperaFold Mind Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Pyraxi Nier Powerplant (downtown)
+  Workers: 0
+FACTORY: Pyraxi Nier Factory (northville)
+  Supplier: GeoXanitca Kryptzen Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: GeoXanitca Kryptzen Factory (northville)
+  Supplier: GeoXanitca Kryptzen Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Skyflex Cong Factory (southville)
+  Supplier: Saber Cong Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: GeoXanitca Kryptzen Factory (southville)
+  Supplier: Saber Cong Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: LigaSao Fields Factory (easternhole)
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Saber Cong Factory (easternhole)
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Mind Factory (easternhole)
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Mind Factory (westborough)
+  Supplier: ImperaFold Mind Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Saber Cong Factory (downtown)
+  Supplier: Pyraxi Nier Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Rossi's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: GeoXanitca Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:New Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: GeoXanitca Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Pyraxi Nier Factory (northville)
+  Type: Factory
+  Owner: Pyraxi Nier
+  Powered: False
+  Supplier: GeoXanitca Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:GeoXanitca Kryptzen Factory (northville)
+  Type: Factory
+  Owner: GeoXanitca Kryptzen
+  Powered: False
+  Supplier: GeoXanitca Kryptzen Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Plankalkül's Dusty Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Saber Cong Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Saber Cong Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Skyflex Cong Factory (southville)
+  Type: Factory
+  Owner: Skyflex Cong
+  Powered: False
+  Supplier: Saber Cong Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:GeoXanitca Kryptzen Factory (southville)
+  Type: Factory
+  Owner: GeoXanitca Kryptzen
+  Powered: False
+  Supplier: Saber Cong Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:LigaSao Fields Factory (easternhole)
+  Type: Factory
+  Owner: LigaSao Fields
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Saber Cong Factory (easternhole)
+  Type: Factory
+  Owner: Saber Cong
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:ImperaFold Mind Factory (easternhole)
+  Type: Factory
+  Owner: ImperaFold Mind
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Gallagher's Hollow Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Suzuki's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:ImperaFold Mind Factory (westborough)
+  Type: Factory
+  Owner: ImperaFold Mind
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:New Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: ImperaFold Mind Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Michel's Central Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Saber Cong Factory (downtown)
+  Type: Factory
+  Owner: Saber Cong
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:New Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Pyraxi Nier Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Hannival Factory (northville) ore=50
+[SEED] Factory Hannival Factory (northville) 2 ore=50
+[SEED] Factory Yapesh Factor Factory (southville) ore=50
+[SEED] Factory Nutzen Mind Factory (southville) ore=50
+[SEED] Factory Nutzen Mind Factory (easternhole) ore=50
+[SEED] Factory Nutzen Mind Factory (easternhole) 2 ore=50
+[SEED] Factory HiFractions Functions Factory (easternhole) ore=50
+[SEED] Factory Nutzen Mind Factory (westborough) ore=50
+[SEED] Factory Wenscroft Imports Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Yapesh Factor Powerplant (northville)
+  Workers: 0
+POWERPLANT: Xofila Holdings Powerplant (southville)
+  Workers: 0
+POWERPLANT: Sunbeam Functions Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Final Cong Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Nutzen Mind Powerplant (downtown)
+  Workers: 0
+FACTORY: Hannival Factory (northville)
+  Supplier: Yapesh Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (northville) 2
+  Supplier: Yapesh Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Factor Factory (southville)
+  Supplier: Xofila Holdings Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (southville)
+  Supplier: Xofila Holdings Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (easternhole)
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (easternhole) 2
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: HiFractions Functions Factory (easternhole)
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (westborough)
+  Supplier: Final Cong Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft Imports Factory (downtown)
+  Supplier: Nutzen Mind Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Doyle's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:New Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Hannival Factory (northville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Hannival Factory (northville) 2
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: Yapesh Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Wagner's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Xofila Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Xofila Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Yapesh Factor Factory (southville)
+  Type: Factory
+  Owner: Yapesh Factor
+  Powered: False
+  Supplier: Xofila Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Nutzen Mind Factory (southville)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Xofila Holdings Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Nutzen Mind Factory (easternhole)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Nutzen Mind Factory (easternhole) 2
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:HiFractions Functions Factory (easternhole)
+  Type: Factory
+  Owner: HiFractions Functions
+  Powered: False
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Patel's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Sunbeam Functions Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Kumar's Western Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Final Cong Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Nutzen Mind Factory (westborough)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Final Cong Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:Old Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Final Cong Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Farahani's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Wenscroft Imports Factory (downtown)
+  Type: Factory
+  Owner: Wenscroft Imports
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:New Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Yapesh Factor Factory (northville) ore=50
+[SEED] Factory ImperaFold Kryptzen Factory (northville) ore=50
+[SEED] Factory Separate Functions Factory (southville) ore=50
+[SEED] Factory ImperaFold Kryptzen Factory (southville) ore=50
+[SEED] Factory HiFractions Fields Factory (easternhole) ore=50
+[SEED] Factory Symantic Kryptzen Factory (easternhole) ore=50
+[SEED] Factory ImperaFold Kryptzen Factory (easternhole) ore=50
+[SEED] Factory ImperaFold Kryptzen Factory (westborough) ore=50
+[SEED] Factory YaenSkitz Mind Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: HiFractions Fields Powerplant (northville)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (southville)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Symantic Kryptzen Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Quovor Functions Powerplant (downtown)
+  Workers: 0
+FACTORY: Yapesh Factor Factory (northville)
+  Supplier: HiFractions Fields Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Kryptzen Factory (northville)
+  Supplier: HiFractions Fields Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Separate Functions Factory (southville)
+  Supplier: Hannival Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Kryptzen Factory (southville)
+  Supplier: Hannival Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: HiFractions Fields Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Symantic Kryptzen Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Kryptzen Factory (easternhole)
+  Supplier: Hannival Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: ImperaFold Kryptzen Factory (westborough)
+  Supplier: Symantic Kryptzen Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: YaenSkitz Mind Factory (downtown)
+  Supplier: Quovor Functions Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Karimi's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: HiFractions Fields Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: HiFractions Fields Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Yapesh Factor Factory (northville)
+  Type: Factory
+  Owner: Yapesh Factor
+  Powered: False
+  Supplier: HiFractions Fields Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:ImperaFold Kryptzen Factory (northville)
+  Type: Factory
+  Owner: ImperaFold Kryptzen
+  Powered: False
+  Supplier: HiFractions Fields Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Karlsson's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:New Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Separate Functions Factory (southville)
+  Type: Factory
+  Owner: Separate Functions
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:ImperaFold Kryptzen Factory (southville)
+  Type: Factory
+  Owner: ImperaFold Kryptzen
+  Powered: False
+  Supplier: Hannival Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:HiFractions Fields Factory (easternhole)
+  Type: Factory
+  Owner: HiFractions Fields
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Symantic Kryptzen Factory (easternhole)
+  Type: Factory
+  Owner: Symantic Kryptzen
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:ImperaFold Kryptzen Factory (easternhole)
+  Type: Factory
+  Owner: ImperaFold Kryptzen
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Taylor's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Old Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Martellus's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:ImperaFold Kryptzen Factory (westborough)
+  Type: Factory
+  Owner: ImperaFold Kryptzen
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:New Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Symantic Kryptzen Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Johansson's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Quovor Functions Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:YaenSkitz Mind Factory (downtown)
+  Type: Factory
+  Owner: YaenSkitz Mind
+  Powered: False
+  Supplier: Quovor Functions Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Quovor Functions Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory HiFractions Functions Factory (northville) ore=50
+[SEED] Factory Nutzen Mind Factory (northville) ore=50
+[SEED] Factory Nutzen Mind Factory (southville) ore=50
+[SEED] Factory YaenSkitz Designs Factory (southville) ore=50
+[SEED] Factory YaenSkitz Designs Factory (easternhole) ore=50
+[SEED] Factory Skyflex Nier Factory (easternhole) ore=50
+[SEED] Factory Saber Kryptzen Factory (easternhole) ore=50
+[SEED] Factory Nutzen Mind Factory (westborough) ore=50
+[SEED] Factory Nutzen Mind Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Rex gmBh Powerplant (northville)
+  Workers: 0
+POWERPLANT: YaenSkitz Designs Powerplant (southville)
+  Workers: 0
+POWERPLANT: Nutzen Mind Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Separate gmBh Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Separate gmBh Powerplant (downtown)
+  Workers: 0
+FACTORY: HiFractions Functions Factory (northville)
+  Supplier: Rex gmBh Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (northville)
+  Supplier: Rex gmBh Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (southville)
+  Supplier: YaenSkitz Designs Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: YaenSkitz Designs Factory (southville)
+  Supplier: YaenSkitz Designs Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: YaenSkitz Designs Factory (easternhole)
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Skyflex Nier Factory (easternhole)
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Saber Kryptzen Factory (easternhole)
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (westborough)
+  Supplier: Separate gmBh Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Mind Factory (downtown)
+  Supplier: Separate gmBh Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Desai's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Rex gmBh Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Little Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Rex gmBh Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:HiFractions Functions Factory (northville)
+  Type: Factory
+  Owner: HiFractions Functions
+  Powered: False
+  Supplier: Rex gmBh Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Nutzen Mind Factory (northville)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Rex gmBh Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Walsh's Dusty Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: YaenSkitz Designs Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Old Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: YaenSkitz Designs Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Nutzen Mind Factory (southville)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: YaenSkitz Designs Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:YaenSkitz Designs Factory (southville)
+  Type: Factory
+  Owner: YaenSkitz Designs
+  Powered: False
+  Supplier: YaenSkitz Designs Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:YaenSkitz Designs Factory (easternhole)
+  Type: Factory
+  Owner: YaenSkitz Designs
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Skyflex Nier Factory (easternhole)
+  Type: Factory
+  Owner: Skyflex Nier
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Saber Kryptzen Factory (easternhole)
+  Type: Factory
+  Owner: Saber Kryptzen
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Pinto's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:The Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Nutzen Mind Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Domen's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Separate gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Nutzen Mind Factory (westborough)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Separate gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:The Cup
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Separate gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Michel's Metro Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Separate gmBh Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Nutzen Mind Factory (downtown)
+  Type: Factory
+  Owner: Nutzen Mind
+  Powered: False
+  Supplier: Separate gmBh Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Separate gmBh Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory SilverFruit Imports Factory (northville) ore=50
+[SEED] Factory Wenscroft gmBh Factory (northville) ore=50
+[SEED] Factory SilverFruit Imports Factory (southville) ore=50
+[SEED] Factory SilverFruit Imports Factory (southville) 2 ore=50
+[SEED] Factory Saber Mind Factory (easternhole) ore=50
+[SEED] Factory Nutzen Factor Factory (easternhole) ore=50
+[SEED] Factory Sunbeam Cong Factory (easternhole) ore=50
+[SEED] Factory Nutzen Factor Factory (westborough) ore=50
+[SEED] Factory Wenscroft gmBh Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Nutzen Factor Powerplant (northville)
+  Workers: 0
+POWERPLANT: Skyflex Imports Powerplant (southville)
+  Workers: 0
+POWERPLANT: Skyflex Imports Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Wenscroft gmBh Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Sunbeam Cong Powerplant (downtown)
+  Workers: 0
+FACTORY: SilverFruit Imports Factory (northville)
+  Supplier: Nutzen Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft gmBh Factory (northville)
+  Supplier: Nutzen Factor Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: SilverFruit Imports Factory (southville)
+  Supplier: Skyflex Imports Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: SilverFruit Imports Factory (southville) 2
+  Supplier: Skyflex Imports Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Saber Mind Factory (easternhole)
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Factor Factory (easternhole)
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Sunbeam Cong Factory (easternhole)
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Nutzen Factor Factory (westborough)
+  Supplier: Wenscroft gmBh Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft gmBh Factory (downtown)
+  Supplier: Sunbeam Cong Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Abe's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Nutzen Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Old Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Nutzen Factor Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:SilverFruit Imports Factory (northville)
+  Type: Factory
+  Owner: SilverFruit Imports
+  Powered: False
+  Supplier: Nutzen Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Wenscroft gmBh Factory (northville)
+  Type: Factory
+  Owner: Wenscroft gmBh
+  Powered: False
+  Supplier: Nutzen Factor Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Singh's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:The Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:SilverFruit Imports Factory (southville)
+  Type: Factory
+  Owner: SilverFruit Imports
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:SilverFruit Imports Factory (southville) 2
+  Type: Factory
+  Owner: SilverFruit Imports
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Saber Mind Factory (easternhole)
+  Type: Factory
+  Owner: Saber Mind
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Nutzen Factor Factory (easternhole)
+  Type: Factory
+  Owner: Nutzen Factor
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Sunbeam Cong Factory (easternhole)
+  Type: Factory
+  Owner: Sunbeam Cong
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Zheng's Hollow Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Old Corner
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Skyflex Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Andersson's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Nutzen Factor Factory (westborough)
+  Type: Factory
+  Owner: Nutzen Factor
+  Powered: False
+  Supplier: Wenscroft gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:The Grounds
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Wenscroft gmBh Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Ferreira's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Sunbeam Cong Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Wenscroft gmBh Factory (downtown)
+  Type: Factory
+  Owner: Wenscroft gmBh
+  Powered: False
+  Supplier: Sunbeam Cong Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:New Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Sunbeam Cong Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[SEED] Factory Pyraxi Designs Factory (northville) ore=50
+[SEED] Factory Yapesh Imports Factory (northville) ore=50
+[SEED] Factory Wenscroft Kryptzen Factory (southville) ore=50
+[SEED] Factory Hannival Factory (southville) ore=50
+[SEED] Factory Pyraxi Designs Factory (easternhole) ore=50
+[SEED] Factory Rex Holdings Factory (easternhole) ore=50
+[SEED] Factory Wenscroft Kryptzen Factory (easternhole) ore=50
+[SEED] Factory Pyraxi Designs Factory (westborough) ore=50
+[SEED] Factory YaenSkitz Imports Factory (downtown) ore=50
+[POWER INIT] Setting up power components
+=== ECONOMY SUMMARY ===
+POWERPLANT: Yapesh Imports Powerplant (northville)
+  Workers: 0
+POWERPLANT: YaenSkitz Imports Powerplant (southville)
+  Workers: 0
+POWERPLANT: Yapesh Imports Powerplant (easternhole)
+  Workers: 0
+POWERPLANT: Pyraxi Designs Powerplant (westborough)
+  Workers: 0
+POWERPLANT: Hannival Powerplant (downtown)
+  Workers: 0
+FACTORY: Pyraxi Designs Factory (northville)
+  Supplier: Yapesh Imports Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Yapesh Imports Factory (northville)
+  Supplier: Yapesh Imports Powerplant (northville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft Kryptzen Factory (southville)
+  Supplier: YaenSkitz Imports Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Hannival Factory (southville)
+  Supplier: YaenSkitz Imports Powerplant (southville)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pyraxi Designs Factory (easternhole)
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Rex Holdings Factory (easternhole)
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Wenscroft Kryptzen Factory (easternhole)
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: Pyraxi Designs Factory (westborough)
+  Supplier: Pyraxi Designs Powerplant (westborough)
+  Requires Power: True
+  Resources: {'ore': 50}
+FACTORY: YaenSkitz Imports Factory (downtown)
+  Supplier: Hannival Powerplant (downtown)
+  Requires Power: True
+  Resources: {'ore': 50}
+
+=== ECONOMY SNAPSHOT ===
+[LOCATION] northville:Guo's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (northville)
+  Employees: 0
+  Resources: {}
+[LOCATION] northville:Pyraxi Designs Factory (northville)
+  Type: Factory
+  Owner: Pyraxi Designs
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] northville:Yapesh Imports Factory (northville)
+  Type: Factory
+  Owner: Yapesh Imports
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (northville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Martins's Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: YaenSkitz Imports Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:New Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: YaenSkitz Imports Powerplant (southville)
+  Employees: 0
+  Resources: {}
+[LOCATION] southville:Wenscroft Kryptzen Factory (southville)
+  Type: Factory
+  Owner: Wenscroft Kryptzen
+  Powered: False
+  Supplier: YaenSkitz Imports Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] southville:Hannival Factory (southville)
+  Type: Factory
+  Owner: Hannival
+  Powered: False
+  Supplier: YaenSkitz Imports Powerplant (southville)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Pyraxi Designs Factory (easternhole)
+  Type: Factory
+  Owner: Pyraxi Designs
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Rex Holdings Factory (easternhole)
+  Type: Factory
+  Owner: Rex Holdings
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Wenscroft Kryptzen Factory (easternhole)
+  Type: Factory
+  Owner: Wenscroft Kryptzen
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] easternhole:Cosmaris's Eastern Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] easternhole:Little Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Yapesh Imports Powerplant (easternhole)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Silva's Borough Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Pyraxi Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] westborough:Pyraxi Designs Factory (westborough)
+  Type: Factory
+  Owner: Pyraxi Designs
+  Powered: False
+  Supplier: Pyraxi Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] westborough:New Table
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Pyraxi Designs Powerplant (westborough)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:Johnson's Metro Guns
+  Type: Shop
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}
+[LOCATION] downtown:YaenSkitz Imports Factory (downtown)
+  Type: Factory
+  Owner: YaenSkitz Imports
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {'ore': 50}
+[LOCATION] downtown:Old Common
+  Type: Cafe
+  Owner: None
+  Powered: False
+  Supplier: Hannival Powerplant (downtown)
+  Employees: 0
+  Resources: {}

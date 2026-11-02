@@ -3,7 +3,7 @@
 import random
 from create.create_game_state import get_game_state
 gs = get_game_state
-
+from social.social_phrases import phrase_for_relation
 from social.social_utils import (
     link_relationship,
     seed_social_relations,
@@ -31,7 +31,7 @@ Worth keeping in mind that we are going to be outputting to npc percepts memorie
 Panel inspector for more info, and potentially, eventually, a dedicated center panel entity page.
 """
 
-def generate_social_network(npcs):
+def generate_social_network(npcs, label=None):
 
     if not npcs or len(npcs) < 2:
         return
@@ -131,18 +131,14 @@ def generate_social_network(npcs):
 
     # 4. Derive network information
 
-
     _populate_mutual_connections(valid_npcs)
 
     # 5. Run existing social seeding hook
 
-
     for npc in valid_npcs:
         seed_social_relations(npc)
 
-    #can we now edit these print call to show which tc we are dealing with?
-    print_social_network(valid_npcs)
-
+    print_social_network(valid_npcs, label=label)
 
 def _populate_mutual_connections(npcs):
 
@@ -285,7 +281,8 @@ def print_social_network(npcs, label=None):
     for npc in npcs:
         print()
         cls_name = type(npc).__name__
-        fam_name = getattr(npc, "family_name", None) or "—"
+        fam_name = getattr(npc, "family_name", None)
+        fam_obj = getattr(npc, "family", None)#line 285
         partner = getattr(npc, "partner", None)
         partner_str = f" (partner: {partner.name})" if partner is not None else ""
         print(f"NPC: {npc.name} [{cls_name}] family: {fam_name}{partner_str}")
@@ -299,17 +296,22 @@ def print_social_network(npcs, label=None):
             markers = []
             if partner is not None and rel.subject is partner:
                 markers.append("PARTNER")
-            subj_fam = getattr(rel.subject, "family_name", None)
-            if fam_name != "—" and subj_fam == fam_name:
-                markers.append("SAME-FAMILY-NAME")
+
+            subj_fam = getattr(rel.subject, "family", None)   # Family object, not name string
+            if fam_obj is not None and subj_fam is fam_obj:#line 301
+                markers.append("SAME-FAMILY")
+
             marker_str = f" [{' '.join(markers)}]" if markers else ""
+
+            phrase = phrase_for_relation(npc, rel.subject)
+            phrase_str = f" ({phrase})" if phrase else ""
 
             print(
                 "  ->",
                 rel.subject.name,
                 f"[{type(rel.subject).__name__}]",
                 "|",
-                rel.current_type,
+                rel.current_type + phrase_str,
                 "| familiarity:",
                 rel.familiarity,
                 "| trust:",
@@ -324,7 +326,7 @@ def print_social_network(npcs, label=None):
                 rel.attraction,
                 "| affection:",
                 rel.affection,
-                marker_str,
+                marker_str,#is this line corect/sufficient?
             )
 
             # Optional: mutual friends/enemies (P-enemies from restart)

@@ -7,16 +7,15 @@ from characters import (Boss, Captain, RiotCop,
                            Babe, Detective, Accountant, Taxman, Adepta)
 
 logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(levelname)s - %(message)s')
-from utils import get_faction_by_name, get_location_by_name, get_region_by_name
 from create.createGangCharacters import create_gang_characters
 from create.createCorporateCharacters import create_corporation_characters
 from create.create_TheState_characters import create_TheState_characters
 from motivation.motivation import MotivationManager
-from motivation.motivation_presets import MotivationPresets
+
 from motivation.motivation_init import initialize_motivations
 from status import FactionStatus, StatusLevel, CharacterStatus
-from base.character import Character
-from Family import assign_families_and_homes, link_family_shops
+
+from Family import assign_families_and_homes
 from create.create_game_state import get_game_state
 from debug_utils import debug_print
 from character_components.observation_component import ObservationComponent
@@ -85,7 +84,8 @@ def create_all_characters(factions, all_locations, all_regions):
     all_characters.extend(civilians)
 
 
-    # After all civilians and locations exist:
+    # After all npcs and locations exist:
+    assign_ages(all_characters)
     families = assign_families_and_homes(game_state)
     game_state.families = families
     
@@ -371,4 +371,18 @@ def instantiate_character(char_data, all_regions, factions):
 
     return character
 
-    
+AGE_RANGES = {
+    "Child":        (0, 17),
+    "Civilian":     (18, 60),
+    "Babe":         (18, 60),
+    "GangMember":   (18, 60),
+    "Captain":      (25, 60),   # captains are seasoned
+    "Boss":         (30, 60),   # bosses are older
+    "VIP":          (25, 60),
+    "CorporateAssasin": (20, 60),
+}
+
+def assign_ages(characters):
+    for char in characters:
+        lo, hi = AGE_RANGES.get(type(char).__name__, (18, 60))
+        char.age = random.randint(lo, hi)

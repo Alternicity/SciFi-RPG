@@ -257,6 +257,13 @@ def link_relationship(
     for owner, subject in pairs:
         social = owner.social_memory
         rel = social.get_relation(subject)
+
+        # Preserve superseded types (family, partner, prior org role) so the
+        # inspector can show "Previously: family" after a type is overwritten.
+        if rel.current_type and rel.current_type != relation_type:
+            if rel.current_type not in rel.past_types:
+                rel.past_types.append(rel.current_type)
+
         for field, value in values.items():
             setattr(rel, field, value)
     

@@ -52,9 +52,8 @@ def setup_tc5_world(all_characters=None):
         place_character_in_sublocation(reader, reading_room)
         reader.faction = gs.factionless
         #build_reader_memories(reader, library, reading_room)
-    generate_social_network(readers)
+    generate_social_network(readers, label="TC5")
         
-
     _seat_readers(readers, reading_room)
 
 

@@ -1,5 +1,5 @@
 #social.social_data.py
 
 RELATION_TYPES = {"stranger", "acquaintance", "coworker", "crush", "friend", "close_friend",
-                   "frenemy", "rival", "enemy", "partner", "family", "leader", "subordinate"}
+                   "frenemy", "rival", "enemy", "mark", "partner", "family", "leader", "subordinate"}
 
