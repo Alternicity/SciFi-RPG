@@ -42,10 +42,8 @@ def select_tc5_readers(n=5):
     readers = sorted(candidates, key=lambda c: c.name)[:n]
 
     for reader, (role, intel, psy) in zip(readers, TC5_READERS):#intel, psy not yet uesd, but they will be eventually
-        #is role acutally doing anything here?
+
         reader.scenario_role = role
-        #register_scenario_npc(reader, f"TC5 Reader ({role})")
-        #this line was commented out at some point
 
     return readers
 

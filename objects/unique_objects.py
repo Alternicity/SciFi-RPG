@@ -1,5 +1,5 @@
 #objects.unique_objects.py
-from objects.InWorldObjects import ObjectInWorld, Laptop
+from objects.InWorldObjects import ObjectInWorld, Laptop, Toughness, Size, ItemType
 from location.locations import Cafe
 from weapons import Pistol, Sword, Rifle, Shotgun, Knife
 
@@ -57,6 +57,7 @@ class AncestralKatana(Sword):
         self.generation = 5  # passed down
         self.honor_bound = True
         self.intimidation = 9
+        self.base_ambience = {"danger": 0.15, "honor": 0.2}
         self.signals.extend([
             "honor",
             "ancestral",
@@ -84,6 +85,7 @@ class NavigatorsCutlass(Sword):
         self.origin_faction = "Portuguese"
         self.maritime = True
         self.intimidation = 7
+        self.base_ambience = {"danger": 0.1, "melancholy": 0.15}# melancholy unmapped in VIBE_VECTORS, but felt 
         self.signals.extend([
             "saudade",
             "maritime",
@@ -109,6 +111,7 @@ class RedDustRepeater(Rifle):
         self.origin_faction = "Martian"
         self.frontier = True
         self.intimidation = 8
+        self.base_ambience = {"danger": 0.25, "frontier": 0.1}# frontier unmapped in VIBE_VECTORS, but felt
         self.signals.extend([
             "frontier",
             "survival",
@@ -134,6 +137,8 @@ class CustomLupara(Shotgun):
         self.origin_faction = "Italian"
         self.family_bound = True
         self.intimidation = 9
+        self.base_ambience = {"danger": 0.2, "family": 0.15}# family unmapped in VIBE_VECTORS, but felt 
+
         self.signals.extend([
             "family",
             "tradition",
@@ -160,6 +165,7 @@ class DuellingRapier(Sword):
         self.origin_faction = "French"
         self.elegant = True
         self.intimidation = 6
+        self.base_ambience = {"danger": 0.1, "elegance": 0.1}# elegance unmapped in VIBE_VECTORS, but felt
         self.signals.extend([
             "elegance",
             "honor",
@@ -271,3 +277,32 @@ class BlessedBlade(Sword):
         return data
 
 
+class GarbageHeap(ObjectInWorld):
+    is_concrete = True
+
+    def __init__(self, material="Trash", theme="disorganization"):
+        super().__init__(
+            name=f"{material.title()} Garbage Heap",
+            toughness=Toughness.DURABLE,
+            item_type=ItemType.WASTE,
+            size=Size.LARGE,
+            blackmarket_value=0,
+            price=0,
+            legality=False
+        )
+        self.theme = theme
+        self.symbolism = ["waste", "mess", theme]
+        
+        self.base_ambience = {
+            "irresponsibility": 0.4,
+            "neglect": 0.3
+        }
+
+    def get_percept_data(self, observer=None):
+        base = super().get_percept_data(observer)
+        base.update({
+            "tags": ["waste", "symbolic", "irresponsible"],
+            "theme": self.theme,
+            "symbolism": self.symbolism
+        })
+        return base

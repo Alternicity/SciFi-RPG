@@ -2,6 +2,8 @@
 import tkinter as tk
 from tkinter import ttk
 
+from  GUI.viewmodels.sublocation_viewmodel import SublocationViewModel
+from  GUI.viewmodels.character_inspector_display import InspectorSection
 
 def build_sublocation_inspector(gui, parent, observer, sublocation):
     print("=== BUILD SUBLOCATION INSPECTOR ===")
@@ -101,3 +103,15 @@ def build_sublocation_inspector(gui, parent, observer, sublocation):
             anchor="w",
             padx=20
         )
+
+
+
+def get_sublocation_inspector_data(vm: SublocationViewModel) -> list[InspectorSection]:
+    sections = []
+    if vm.ambience:
+        for vibe, power in vm.ambience.items():
+            sections.append(InspectorSection(
+                label=f"Ambience: {vibe}",
+                value=f"{power:.2f}",
+            ))
+    return sections

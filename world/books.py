@@ -51,4 +51,12 @@ class Book(ObjectInWorld):
 
         data["colour"] = self.colour
 
-        return data#essential
+        return data
+
+    def get_ambient_effect(self):
+        if self.psy_resonance and self.psy_resonance > 0:
+            return {"psy": self.psy_resonance * 0.1}
+        return {}
+    """Additional ambience beyond base_ambience. The base class seeds
+    from base_ambience before adding this — do NOT re-read base_ambience
+    here (double-count). Override to return only the dynamic contribution."""

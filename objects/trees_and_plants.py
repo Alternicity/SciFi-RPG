@@ -20,12 +20,25 @@ class Tree(ObjectInWorld):
     golden_ratio_influence: float = 0.0
     tags: List[str] = field(default_factory=lambda: ["plant", "natural"])
 
+    def __post_init__(self):
+        ObjectInWorld.__init__(
+            self,
+            name=self.name,
+            item_type=ItemType.PLANT,
+            size=Size.LARGE,
+            toughness=Toughness.NORMAL,
+            price=0,
+            blackmarket_value=0,
+        )
+        #no base_ambience assignment — get_ambient_effect is the source
+
     def get_ambient_effect(self):
         return {
             "peace": self.resonance_factor,
             "clarity": self.golden_ratio_influence
         }
-
+        #canonical pattern: get_ambient_effect() is the override point, base_ambience
+        #  is a static fallback for classes that don't override.
 
 @dataclass
 class Plant(ObjectInWorld):
@@ -39,17 +52,7 @@ class Plant(ObjectInWorld):
     golden_ratio_influence: float = 0.0
     #no tags here pls, bc its a dataclass inheriting from a non dataclass
 
-    def modulated_ambience(self) -> Dict[str, float]:
-        multiplier = {
-            "perfect": 1.2,
-            "neutral": 1.0,
-            "poor": 0.6
-        }.get(self.placement_quality, 1.0)
 
-        return {
-            "peace": self.resonance_factor * multiplier,
-            "clarity": self.golden_ratio_influence * multiplier
-        }
     def __post_init__(self):
         ObjectInWorld.__init__(
             self,
@@ -59,8 +62,17 @@ class Plant(ObjectInWorld):
             toughness=Toughness.FRAGILE,
             price=5,
             blackmarket_value=1,
-        )
-        
+        )#don't assign base_ambience in __post_init__, let get_ambient_effect be the source
+
+
+    def get_ambient_effect(self):
+        total = {}
+        if self.resonance_factor > 0:
+            total["peace"] = self.resonance_factor
+        if self.golden_ratio_influence > 0:
+            total["clarity"] = self.golden_ratio_influence
+        return total
+    
     @property
     def tags(self):
         return ["plant"]
@@ -69,9 +81,12 @@ class Plant(ObjectInWorld):
 class GoldenRatioTree(Plant):
     name: str = "Golden Spiral Tree"
     geometry: str = "phi_spiral"
-    resonance_factor: float = 1.5# resurse this
+    resonance_factor: float = 1.5
     golden_ratio_influence: float = 2.0
     foliage_color: str = "gold"
+    #ObjectInWorld has get_ambient_effect() now.
+    #classes needing overrides are the ones that compute differently (GoldenRatioTree, SingleRose, OakTree if using resonance_factor).
+
 #"What I receive, I reshape. What I shape, I become"
 #That is pretty good. Maybe my imaginary trees need recursion built into their resonance.
 
@@ -80,7 +95,7 @@ class GoldenRatioTree(Plant):
 class BonsaiTree(Plant):
     name: str = "Bonsai"
     geometry: str = "miniature"
-    resonance_factor: float = 0.9
+    resonance_factor: float = 0.9#maybe deprecated, early ambience type code
     golden_ratio_influence: float = 0.4
     #we can give it some decriptive attributes here for the display function
     @property
@@ -89,14 +104,46 @@ class BonsaiTree(Plant):
 #Let some plants carry deeper symbolic meaning:
 #symbolism: List[str] = field(default_factory=list)
 
-
 @dataclass
+class Rose(Plant):
+    name: str = "Rose"
+    colour: str = "red"   # ← the variant axis
+    symbolism: List[str] = field(default_factory=list)
+
+    ROSE_SYMBOLISM = {
+        "red":    ["love", "passion", "desire"],
+        "white":  ["purity", "remembrance", "innocence"],
+        "yellow": ["friendship", "joy", "jealousy"],
+    }
+    ROSE_AMBIENCE = {
+        "red":    {"peace": 0.8, "clarity": 0.3, "passion": 0.4},
+        "white":  {"peace": 1.0, "clarity": 0.5, "memory": 0.3},
+        "yellow": {"peace": 0.6, "clarity": 0.4, "social": 0.3},
+    }
+
+    def __post_init__(self):
+        super().__post_init__()  # or ObjectInWorld.__init__(self, ...) — see note
+        self.symbolism = self.ROSE_SYMBOLISM.get(self.colour, [])
+        self.resonance_factor = self.ROSE_AMBIENCE.get(self.colour, {}).get("peace", 1.0)
+        self.golden_ratio_influence = self.ROSE_AMBIENCE.get(self.colour, {}).get("clarity", 0.0)
+
+    """ The one thing to watch: ROSE_AMBIENCE and Plant's resonance_factor/golden_ratio_influence are'
+    now two representations of the same number. If someone sets rose.resonance_factor = 5 at runtime,
+    ROSE_AMBIENCE doesn't know. """
+
+    def get_ambient_effect(self):
+        return dict(self.ROSE_AMBIENCE.get(self.colour, {}))
+    
+""" @dataclass
 class SingleRose(Plant):
     name: str = "Single Rose"
     symbolism: List[str] = field(default_factory=lambda: ["love", "grace", "remembrance"])
     resonance_factor: float = 1.2
     golden_ratio_influence: float = 0.5
-    foliage_color: str = "red"
+    foliage_color: str = "red" """
+
+
+
 
 class Xanphil(ObjectInWorld):
     is_concrete = True

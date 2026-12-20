@@ -59,6 +59,7 @@ def create_babes(all_regions, factionless, babes_per_region=2):
             faction=factionless,
             location=None,
             region=None,
+            home_region=region_for_home,
             wallet=None,
             status=CharacterStatus()
         )
@@ -69,6 +70,10 @@ def create_babes(all_regions, factionless, babes_per_region=2):
         babe.personality = create_personality(babe)
         babe.social_memory = SocialMemory(babe)
         babe.fun_prefs = create_fun_prefs(babe)
+
+        game_state.all_characters.append(babe)
+        
+
         babe.mind = Mind(owner=babe, capacity=babe.intelligence)
 
 

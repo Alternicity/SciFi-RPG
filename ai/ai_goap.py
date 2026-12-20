@@ -1,5 +1,5 @@
 #ai_goap.py
-from ai_base import BaseAI
+from ai.ai_base import BaseAI
 
 class GOAPAI(BaseAI):
     def plan(self): pass

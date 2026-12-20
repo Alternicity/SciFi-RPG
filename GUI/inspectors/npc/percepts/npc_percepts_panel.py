@@ -36,7 +36,6 @@ def build_percepts_panel(gui, parent):#creates the basic percepts tab, not the s
 
     tree = ttk.Treeview(frame, columns=PERCEPT_COLUMNS, show="tree headings")
 
-    #new
     tree.heading("#0", text="Percept")
     tree.column(
         "#0",

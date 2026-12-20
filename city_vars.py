@@ -58,6 +58,8 @@ class GameState:
             "nightclub": None,
             "gang": None,
             "hq": None,
+            "park": None,
+            "luna_sanctum": None,
         }
 
         self.debug_npcs = {}

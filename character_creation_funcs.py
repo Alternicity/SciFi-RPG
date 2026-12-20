@@ -86,7 +86,7 @@ def create_all_characters(factions, all_locations, all_regions):
 
     # After all npcs and locations exist:
     assign_ages(all_characters)
-    families = assign_families_and_homes(game_state)
+    families = assign_families_and_homes(game_state)#line 89
     game_state.families = families
     
     shops = [loc for loc in all_locations if getattr(loc, "is_shop", False)]

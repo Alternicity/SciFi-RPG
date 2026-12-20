@@ -7,10 +7,15 @@ ORGANIZATIONAL_PHRASES = {
     ("Captain", "Boss"):      "they are my boss",
     ("GangMember", "Captain"):"they are my captain",
     ("GangMember", "Boss"):   "they are my boss",
-    ("Boss", "Boss"):         "we are peers in command",
-    ("Captain", "Captain"):   "we are peers in command",
-    ("GangMember", "GangMember"): "we are peers",
+
 }
+
+
+""" Removed from above
+("Boss", "Boss"):         "we are peers in command",
+("Captain", "Captain"):   "we are peers in command",
+("GangMember", "GangMember"): "we are peers", """
+
 from social.kinship import children_of, parents_of, siblings_of
 
 def phrase_for_relation(observer, subject):
@@ -38,6 +43,13 @@ def phrase_for_relation(observer, subject):
         return "my father" if subject.sex == "male" else "my mother"
     if subject in siblings_of(observer):
         return "my brother" if subject.sex == "male" else "my sister"
+
+    """ if rel.current_type == "enemy":
+        return "they are my enemy"
+    if rel.current_type == "family":
+        return "they are family"
+    if rel.current_type == "partner":
+        return "they are my partner" """
 
     key = (type(observer).__name__, type(subject).__name__)
     if key in ORGANIZATIONAL_PHRASES:

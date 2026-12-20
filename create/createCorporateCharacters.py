@@ -71,6 +71,7 @@ def create_corporation_characters(faction, factions):
         sex=sex,
         faction=faction,
         region=faction.region,
+        home_region=faction.region,
         location=corp_hq,
         
         status=status
@@ -78,6 +79,8 @@ def create_corporation_characters(faction, factions):
     faction.add_CEO(ceo)
     characters.append(ceo)
     faction.region.characters_there.append(ceo)
+    game_state.all_characters.append(ceo)
+
     ceo.mind = Mind(owner=ceo, capacity=ceo.intelligence)
     augment_character(ceo)
     ceo.curiosity = Curiosity(base_score=ceo.intelligence // 2)
@@ -113,6 +116,7 @@ def create_corporation_characters(faction, factions):
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=corp_hq,
             
             status=status
@@ -120,6 +124,8 @@ def create_corporation_characters(faction, factions):
         faction.add_manager(manager)
         characters.append(manager)
         faction.region.characters_there.append(manager)
+        game_state.all_characters.append(manager)
+
         manager.mind = Mind(owner=manager, capacity=manager.intelligence)
         augment_character(manager)
         manager.curiosity = Curiosity(base_score=manager.intelligence // 2)
@@ -153,6 +159,7 @@ def create_corporation_characters(faction, factions):
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=corp_hq,
             
             status=status
@@ -160,6 +167,7 @@ def create_corporation_characters(faction, factions):
         faction.add_employee(employee)
         characters.append(employee)
         faction.region.characters_there.append(employee)
+        game_state.all_characters.append(employee)
 
         employee.employment = EmployeeProfile()#Must be configured
         register_employee(employee)
@@ -197,6 +205,7 @@ def create_corporation_characters(faction, factions):
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=corp_hq,
             
             status=status
@@ -204,6 +213,8 @@ def create_corporation_characters(faction, factions):
         faction.add_security(guard)
         characters.append(guard)
         faction.region.characters_there.append(guard)
+        game_state.all_characters.append(guard)
+
         guard.mind = Mind(owner=guard, capacity=guard.intelligence)
 
         guard.personality = create_personality(guard)
@@ -238,6 +249,7 @@ def create_corporation_characters(faction, factions):
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=corp_hq,
             
             status=status
@@ -245,6 +257,8 @@ def create_corporation_characters(faction, factions):
         faction.add_accountant(accountant)
         characters.append(accountant)
         faction.region.characters_there.append(accountant)
+        game_state.all_characters.append(accountant)
+
         accountant.mind = Mind(owner=accountant, capacity=accountant.intelligence)
 
         accountant.personality = create_personality(accountant)
@@ -278,6 +292,7 @@ def create_corporation_characters(faction, factions):
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=corp_hq,
             
             status=status
@@ -285,7 +300,7 @@ def create_corporation_characters(faction, factions):
         characters.append(assassin)
         faction.region.characters_there.append(assassin)
         faction.add_assassin(assassin)
-
+        game_state.all_characters.append(assassin)
         game_state.all_assassins.append(assassin)
 
         assassin.mind = Mind(owner=assassin, capacity=assassin.intelligence)

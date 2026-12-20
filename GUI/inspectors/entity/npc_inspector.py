@@ -7,7 +7,7 @@ def build_npc_inspector(gui, parent, npc, observer=None):
     print("BUILD NPC INSPECTOR:", npc.name)
     print("=== INSPECTOR OBSERVER ===", getattr(observer, "name", None))
     print("PARENT:", parent)
-
+    
 
     vm = get_character_inspector_data(npc, observer=observer)
 

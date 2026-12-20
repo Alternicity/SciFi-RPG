@@ -131,7 +131,7 @@ def generate_social_network(npcs, label=None):
 
     # 4. Derive network information
 
-    _populate_mutual_connections(valid_npcs)
+    _populate_mutual_connections(valid_npcs)#its called here
 
     # 5. Run existing social seeding hook
 
@@ -158,6 +158,10 @@ def _populate_mutual_connections(npcs):
 
             if relation.current_type != "acquaintance":
                 continue
+            # TODO(mutual_connections): this guard skips non-acquaintance rows,
+            # so explicit enemy/friend links seeded by scenarios never get
+            # mutual_enemies/mutual_friends backfill. Revisit when center-panel
+            # enemy list or P-enemies-UI needs it.
 
             # Friends
             for possible_friend in npcs:
@@ -278,14 +282,25 @@ def print_social_network(npcs, label=None):
     else:
         print("=== FINAL SOCIAL NETWORK ===", [n.name for n in npcs][:1], "…")
 
+    # Precompute surname → set of Family object ids, so per-row we can flag
+    # "same surname, different (or missing) Family" without a second scan.
+    surname_to_famids = {}
+    for n in npcs:
+        sn = (getattr(n, "family_name", None) or "").strip().lower()
+        if not sn:
+            continue
+        fo = getattr(n, "family", None)
+        surname_to_famids.setdefault(sn, set()).add(id(fo) if fo is not None else None)
+
     for npc in npcs:
         print()
         cls_name = type(npc).__name__
         fam_name = getattr(npc, "family_name", None)
-        fam_obj = getattr(npc, "family", None)#line 285
+        fam_obj = getattr(npc, "family", None)
+        fam_id = f"0x{id(fam_obj):x}" if fam_obj is not None else "None"
         partner = getattr(npc, "partner", None)
         partner_str = f" (partner: {partner.name})" if partner is not None else ""
-        print(f"NPC: {npc.name} [{cls_name}] family: {fam_name}{partner_str}")
+        print(f"NPC: {npc.name} [{cls_name}] family: {fam_name} [fam={fam_id}]{partner_str}")
 
         social = npc.social_memory
         if not social or not social.relations:
@@ -294,11 +309,15 @@ def print_social_network(npcs, label=None):
 
         for other_id, rel in social.relations.items():
             markers = []
-            if partner is not None and rel.subject is partner:
+            if rel.subject is partner:
                 markers.append("PARTNER")
 
-            subj_fam = getattr(rel.subject, "family", None)   # Family object, not name string
-            if fam_obj is not None and subj_fam is fam_obj:#line 301
+            subj_fam = getattr(rel.subject, "family", None)
+            subj_fam_id = f"0x{id(subj_fam):x}" if subj_fam is not None else "None"
+
+            # Only flag shared Family objects, not shared surnames — surname
+            # can span multiple fam_ids (see [GLOBAL] summary for that signal).
+            if fam_obj is not None and subj_fam is fam_obj:
                 markers.append("SAME-FAMILY")
 
             marker_str = f" [{' '.join(markers)}]" if markers else ""
@@ -310,6 +329,7 @@ def print_social_network(npcs, label=None):
                 "  ->",
                 rel.subject.name,
                 f"[{type(rel.subject).__name__}]",
+                f"[fam={subj_fam_id}]",
                 "|",
                 rel.current_type + phrase_str,
                 "| familiarity:",
@@ -326,11 +346,16 @@ def print_social_network(npcs, label=None):
                 rel.attraction,
                 "| affection:",
                 rel.affection,
-                marker_str,#is this line corect/sufficient?
+                marker_str,
             )
 
-            # Optional: mutual friends/enemies (P-enemies from restart)
             if rel.mutual_friends:
                 print("     mutual_friends:", [f.name for f in rel.mutual_friends])
             if rel.mutual_enemies:
                 print("     mutual_enemies:", [e.name for e in rel.mutual_enemies])
+
+    # Global summary: surnames whose characters span >1 Family object (or a mix of
+    # Family and None). This is the family-grouping bug, surfaced at the roster level.
+    for sn, famids in surname_to_famids.items():
+        if len(famids) > 1:
+            print(f"  [GLOBAL] surname={sn!r} spans fam_ids={sorted(map(str, famids))}")

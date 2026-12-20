@@ -1,11 +1,12 @@
-#ai_Luna.py
-from ai_utility import UtilityAI
-from ai_goap import GOAPAI
+#ai.ai_Luna.py
+from ai.ai_utility import UtilityAI
+from ai.ai_goap import GOAPAI
 from character_thought import Thought
 from character_mind import Curiosity
 from character_thought import FailedThought
-from Luna_thought_tools import LunaThoughtTools
-from luna_recursiae import RecursiaePulse
+#from Luna_thought_tools import LunaThoughtTools
+from luna_resonance import RecursiaePulse
+
 from anchors.anchor_utils import Anchor
 
 #"It is not the hands that call us.."

@@ -18,3 +18,8 @@ READER_BOOK_MAP = {
     "BrilliantReader": "Civic Life in the Colony",
     "PsyReader":       "Tuning the Aether",
 }
+""" PsyReader's book still emits {"psy": 0.29} into the field — so psy is still a vibe channel
+at the field level; it just no longer maps into the narrative 4-space. That's fine and '
+'arguably cleaner: psy-vibe is perceived but has no narrative-vector direction until you'
+' decide what it should push toward. Leave it unmapped for now — ambience_to_vector already'
+' skips vibes not in VIBE_VECTORS, so it's silently dropped from the vector but kept in dominant_vibes """

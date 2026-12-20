@@ -22,7 +22,7 @@ def create_name(race, sex):#npc or character or member cannot be passed in due t
     filepath = os.path.join(BASE_CHARACTERNAMES_DIR, f"{race}Names.txt")
 
 
-    if not os.path.exists(filepath):#not usually tr
+    if not os.path.exists(filepath):
         print(f"❌ ERROR: File not found! {filepath}")
 
         #return "Unknown Unknown"
@@ -46,3 +46,24 @@ def create_name(race, sex):#npc or character or member cannot be passed in due t
     full_name = f"{first_name} {family_name}" 
 
     return first_name, family_name, full_name
+
+
+def load_family_names_for_race(race):
+    """Return the list of family names for a race (same source create_name uses).
+
+    Raises ValueError on None/invalid race, matching create_name's contract,
+    so gang creation fails loudly rather than silently producing a 1-surname pool.
+    """
+    valid_races = get_valid_races()
+    if race is None:
+        raise ValueError("load_family_names_for_race() called with race=None.")
+    if race not in valid_races:
+        raise ValueError(f"Invalid race '{race}'. Must be one of: {valid_races}")
+
+    filepath = os.path.join(BASE_CHARACTERNAMES_DIR, f"{race}Names.txt")
+    if not os.path.exists(filepath):
+        print(f"❌ ERROR: File not found! {filepath}")
+        return []
+
+    _male_names, _female_names, family_names = load_names_from_csv(filepath)
+    return family_names

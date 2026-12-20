@@ -3,9 +3,9 @@
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Any
 from memory.memory_entry import MemoryEntry
-
+from narrative.vectors import NarrativeVector
 @dataclass
-class AmbientSceneMemory(MemoryEntry):
+class AmbientSceneMemory(MemoryEntry):#time-integral
     """
     A compressed semantic memory representing how a location feels over time.
     """
@@ -16,7 +16,8 @@ class AmbientSceneMemory(MemoryEntry):
     dominant_vibes: Dict[str, float] = field(default_factory=dict)
 
     # Narrative-space compression
-    narrative_vector: Optional[tuple] = None
+    #narrative_vector: Optional[tuple] = None
+    narrative_vector: Optional[NarrativeVector] = None#NarrativeVector is marked not defined
 
     # Time
     first_observed_day: Optional[int] = None
@@ -56,7 +57,12 @@ class AmbientSceneMemory(MemoryEntry):
         # --- Blend dominant vibes (EMA-style) ---
         for k, v in perceived_ambience.items():
             prev = self.dominant_vibes.get(k, 0.0)
-            self.dominant_vibes[k] = (prev * 0.7) + (v * 0.3)
+            self.dominant_vibes[k] = (prev * 0.7) + (v * 0.3)#uses α = 0.3, where α is the smoothing factor
+            #low-pass filter — recent samples dominate, old ones decay geometrically
+            #makes a sub/locations remembered vibe drift slowly toward its current vibe rather than snapping to it.
+            #0.3 is on the responsive side (≈ 3–4 observations for the new value to dominate);
+            # 0.1 is sluggish, 0.5 is jumpy. tunable.
+
 
         # --- Narrative vector accumulation ---
         if self.narrative_vector is None:

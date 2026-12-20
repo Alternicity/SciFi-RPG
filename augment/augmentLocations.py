@@ -363,7 +363,7 @@ def seed_nightclub_furniture(all_locations):
 
 def add_table_decorations(loc):#Used in Nightclub Location
     from objects.InWorldObjects import Vase
-    from objects.trees_and_plants import SingleRose
+    from objects.trees_and_plants import Rose
 
     if not getattr(loc, "tables", None):
         return
@@ -372,7 +372,7 @@ def add_table_decorations(loc):#Used in Nightclub Location
     #This randomization makes it different from the other plant adding functions
 
     vase = Vase()
-    vase.add(SingleRose())
+    vase.add(Rose())
     place_object(vase, table)
     vase.region = loc.region
     

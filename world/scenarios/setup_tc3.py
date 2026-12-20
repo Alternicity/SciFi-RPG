@@ -182,9 +182,6 @@ def setup_tc3_world():
         boss2
     )
 
-
-
-    #rel.current_type = "acquaintance"
     if boss1 is not None and boss2 is not None:
         link_relationship(
             boss1,

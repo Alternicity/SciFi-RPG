@@ -1,5 +1,6 @@
 #world.scenarios.apply_scenarios.py
 
+from world.scenarios.setup_tc_Luna import create_LunaSanctum, create_Luna
 from world.scenarios.setup_tc1 import setup_tc1_world
 from world.scenarios.setup_tc2 import setup_tc2_world
 from world.scenarios.setup_tc3 import setup_tc3_world
@@ -34,3 +35,5 @@ def apply_scenarios(all_characters):#consider removing all_characters from these
     setup_equipment()
 
     setup_tc5_world(all_characters)
+    create_LunaSanctum()
+    create_Luna()

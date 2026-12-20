@@ -11,8 +11,6 @@ def select_test_world():
             ),
             None
         )
-    #test_region = select_test_region()
-    #no, this function does not exist
 
     gs.test_world["region"] = test_region
 
@@ -50,8 +48,16 @@ def select_test_world():
     hq = gang.HQ
     #Or:
     #gs.test_world["hq"] = gang.HQ
+
+    park = next(
+        (n for n in test_region.locations if n.__class__.__name__ == "Park"),
+                None
+    )
+    gs.test_world["park"] = park
+
     print("Test World")
     print(gs.test_world)
+
 #I must check the TCx setup files/functions and world.setup_passive_npcs for stale code  that used to do these things 
 # to be deleted
 

@@ -1,19 +1,14 @@
 #game_logic.py
-from region.region_utils import get_all_regions
 #remove all object creation from this file and dont let it back in
 import random
 from menu_utils import get_menu_choice, build_gameplay_menu, GameplayMenu
 from characterActions import visit_location
-from display.display import (
-    show_character_details,
-    display_selected_character_current_region,
-    display_filtered_character_summary, display_character_summary, display_civilians, display_corporations, display_employees, display_gangs, display_character_whereabouts, display_state
-)
+from display.display import display_selected_character_current_region, display_character_summary
+
 from motivation.motivation import MotivationManager
 #MotivationManager not accessed here
 
 from base.character import Character
-from character_creation_funcs import create_faction_characters
 from utils import dev_mode
 from create.create_game_state import get_game_state
 from simulate_day import simulate_hours
@@ -49,13 +44,14 @@ def gameplay(selected_character, region):
         else:
             print(f"{character.name} feels the urge to: {motivation_list}.")
 
+
     while True:
         print("\n=== Gameplay Menu ===")
         
         static_options = {
     1: ("Visit Location", lambda: visit_location(character, region)),
     2: ("Move to another Region", lambda: move_region(character, show_region_choices(game_state.all_regions), game_state.all_regions)),
-    3: ("Display Characters Summary", lambda: display_character_Summary()),
+    3: ("Display Characters Summary", lambda: display_character_summary()),
     4: ("Display Factions", lambda: display_factions()),
     5: ("Dev", lambda: dev_mode()),
     6: ("Pass 1 Time", lambda: simulate_hours(all_characters, 1)),

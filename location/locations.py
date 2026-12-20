@@ -1178,7 +1178,7 @@ class Factory(WorkplaceMixin, PerceptibleLocation):
 
 
 @dataclass
-class Cafe(CommercialLocation, WorkplaceMixin, PerceptibleLocation):
+class Cafe(CommercialLocation, WorkplaceMixin, PerceptibleLocation):#derives from class Location
     name: str = "Metro Cafe"
     tags: list[str] = field(default_factory=lambda: ["workplace", "fun", "food", "social", "cafe", "coffee"])
     description: str = "A cafe"
@@ -1329,7 +1329,7 @@ class Park(WorkplaceMixin, PerceptibleLocation):
         return f"{self.__class__.__name__}(name='{self.name}', region={self.region.name if self.region else 'Unknown'})"
 
 
-class SanctumMixin:
+""" class SanctumMixin:
     def __init__(self, *args, **kwargs):
         # call super so dataclass parents can initialize
         try:
@@ -1357,25 +1357,27 @@ class SanctumMixin:
     def get_sanctum_tags(self):
         return ["sanctum", "peaceful"] if self.warded else []
 
-    def get_percept_data(self, observer=None):
+    def get_percept_data(self, observer=None):#deprecated, awaiting update on many classes
         base = super().get_percept_data(observer)
         base["tags"].extend(["sanctum"])
         base["description"] = f"{self.name} — still and luminous"
-        return base
+        return base """
 
     
 @dataclass
-class LunaSanctum(SanctumMixin, Park):
+class LunaSanctum(Sublocation):
     
     name: str = "Luna Sanctum"
     tags: list[str] = field(default_factory=lambda: ["sanctum", "fun", "safe"])
     description: str = "A protected place where Luna plays and thinks"
     categories: List[str] = field(default_factory=lambda: ["fun", "private", "sacred"])
     allowed_visitors: List[str] = field(default_factory=lambda: ["The Kind Man"])
-
-    #I might need to prevent this from automatically receiving npcs looking to work there, as it might be a workplace, via class Park.
     is_workplace: bool = False
-    #Luna’s sanctum should be serene, not full of accountants. 🧘‍♀️✨
+    
+    resonance_tags: list[str] = field(default_factory=lambda: ["sanctum", "fun", "safe"])
+    warded: bool = True
+
+
 
     ambience: Ambience = field(default_factory=lambda: Ambience({
         "peace": 0.6,
@@ -1383,20 +1385,20 @@ class LunaSanctum(SanctumMixin, Park):
         "memory": 0.2
     }))
 
-    def __post_init__(self):
-        SanctumMixin.__init__(self)
-        Park.__post_init__(self)
-        self.inventory.owner = self
 
     
+    def _postprocess_percept(self, data, observer=None):
+        data["tags"] = list(data.get("tags", [])) + ["sanctum"]
+        data["description"] = f"{self.name} — still and luminous"
+        return data
 
-
-    def get_percept_data(self, observer=None):
+    """ def get_percept_data(self, observer=None):
         base = super().get_percept_data(observer)
         base["tags"].extend(["sanctum"])
         base["description"] = f"{self.name} — still and luminous"
-        return base
-
+        return base """
+    def can_enter(self, character):
+        return character.name in self.allowed_visitors or not self.warded
 
 @dataclass
 class Museum(WorkplaceMixin, PerceptibleLocation):

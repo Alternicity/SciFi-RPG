@@ -9,6 +9,10 @@ class SocialMemory:
 
     def get_relation(self, other):#For writing (creating partner relations)(write-intent, creates if absent)
 
+        """ get_relation returning None when other is invalid is dangerous — callers doing rel.current_type will 
+        AttributeError. Consider raising, or document that callers must null-check. Right now simulate_day assumed 
+        non-None (before your fix). """
+
         if other is None:
             return None
 
@@ -33,6 +37,8 @@ class SocialMemory:
 
 
     def had_recent_interaction(self, other, *, hour, day, window_hours=2, window_days=0):
+        """ will raise if other lacks .id or has no relation — it calls self.relations.get(other.id) 
+        directly instead of using peek_relation. Add a guard or reuse peek_relation """
         rel = self.relations.get(other.id)
         
         if not rel or rel.last_interaction_hour is None:
@@ -48,6 +54,9 @@ class SocialMemory:
         current_type: str | None = None,
         min_interactions: int | None = None
     ):
+        #iter_relations yields from self.relations.values() — if you ever mutate relations while iterating 
+        # (e.g. calling get_relation inside the loop body), you'll get RuntimeError: dictionary changed 
+        # size during iteration. Safer: list(self.relations.values()) if callers might mutate.
         for rel in self.relations.values():  # possibly placeholder line
             if current_type and rel.current_type != current_type:
                 continue
@@ -56,6 +65,9 @@ class SocialMemory:
             yield rel
 
     def is_known(self, other):
+        #is_known uses other.id but doesn't guard hasattr(other, "id") like get_relation does — minor inconsistency.
+
+
         return other is not None and other.id in self.relations
 
 class TableGraph(SocialMemory):

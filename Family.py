@@ -122,11 +122,15 @@ def assign_families_and_homes(game_state):#only call once
             continue
 
         race = getattr(char, "race", None)
+        race = getattr(race, "name", race) if race is not None else None
 
-        region_obj = getattr(char, "region", None)
-        # Region is unhashable; use a stable string key instead.
+        # Birth region if set, else current region. Both normalized to .name
+        # so the key is hashable and stable across relocation.
+        home_region_obj = getattr(char, "home_region", None)
+        current_region_obj = getattr(char, "region", None)
+        region_obj = home_region_obj if home_region_obj is not None else current_region_obj
+
         region = getattr(region_obj, "name", None) if region_obj is not None else None
-
 
         if race is None or region is None:
             family_key = (
@@ -136,6 +140,9 @@ def assign_families_and_homes(game_state):#only call once
             )
         else:
             family_key = (family_name.strip().lower(), race, region)
+
+
+            
         
         family = families_by_key.setdefault(
             family_key,

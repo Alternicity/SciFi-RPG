@@ -3,7 +3,7 @@ import random
 from debug_utils import debug_print
 
 from base.posture import Posture
-from objects.furniture import CafeChair
+from objects.furniture import Chair, CafeChair
 
 
 def sit_auto(npc, region=None, chair=None, table=None, **kwargs):
@@ -12,14 +12,15 @@ def sit_auto(npc, region=None, chair=None, table=None, **kwargs):
 
     if table is not None:
 
-        from objects.furniture import CafeChair
-
         free_chairs = [
             obj for obj in location.items.objects_present
-            if isinstance(obj, CafeChair)
+            if isinstance(obj, Chair)
             and obj.table is table
             and obj.is_free()
         ]
+        #introduce a capability check (obj.can_seat(npc) or obj.seating_capacity > 0) 
+        # so you're not isinstance-sniffing at all. This is the "right" fix but it's a 
+        # refactor across Chair/Bench/CafeChair
 
         if not free_chairs:
             return False

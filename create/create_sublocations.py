@@ -6,6 +6,9 @@ from augment.augmentSublocations.augmentCafeSublocations import augment_cafe_sub
 from objects.furniture import CafeChair
 from world.place_objects import place_object
 
+
+
+
 def setup_location_sublocations(location):
 
     builder = SUBLOCATION_BUILDERS.get(type(location))

@@ -1,7 +1,7 @@
 #create.createGangCharacter.py
 import random
 from characters import Boss, Captain, GangMember
-from create.create_character_names import create_name
+from create.create_character_names import create_name, load_family_names_for_race
 from objects.InWorldObjects import Wallet
 from motivation.motivation import MotivationManager
 from motivation.motivation_presets import MotivationPresets
@@ -71,6 +71,7 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=None,
             
             status=status
@@ -82,9 +83,32 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
         else:
             print(f"[ERROR] {faction.name} has no HQ and no valid start location.")
 
+        #new:
+        # After boss creation, before Captain loop:
+        from config import GANG_FAMILY_POOL_SIZE  # currently 3
+
+        race_family_names = load_family_names_for_race(race)
+        if not race_family_names:
+            # Fail loudly — a 1-element pool breaks the deterministic [SAME-FAMILY] guarantee
+            raise ValueError(f"No family names available for race '{race}'")
+
+        gang_surname_pool = random.sample(
+            race_family_names,
+            min(GANG_FAMILY_POOL_SIZE, len(race_family_names)),
+        )
+
+        if boss.family_name not in gang_surname_pool:
+            gang_surname_pool[0] = boss.family_name  # boss keeps their surname
+
+        if family_name not in game_state.extant_family_names:
+            game_state.extant_family_names.append(family_name)
+
         faction.boss = boss  # <-- Store boss reference in gang
         characters.append(boss)
         faction.region.characters_there.append(boss)
+
+        game_state.all_characters.append(boss)
+
         boss.mind = Mind(owner=boss, capacity=boss.intelligence)
         boss.personality = create_personality(boss)
         boss.social_memory = SocialMemory(boss)
@@ -138,6 +162,10 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
         assert race == faction.race, f"Race mismatch when creating gang characters: {race} vs {faction.race}"
         first_name, family_name, full_name = create_name(race, sex)
 
+        #new block
+        family_name = random.choice(gang_surname_pool)
+        full_name = f"{first_name} {family_name}"
+
         captain = Captain(
             name=full_name,
             first_name=first_name,
@@ -146,15 +174,14 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=None,
             status=status
         )
         
         faction.captains.append(captain)
+        game_state.all_characters.append(captain)
 
-        #wrong
-        #faction.members.append(captain)
-        
         captain.mind = Mind(owner=captain, capacity=captain.intelligence)
         captain.personality = create_personality(captain)
         captain.social_memory = SocialMemory(captain)
@@ -187,6 +214,12 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
         assert race == faction.race, f"Race mismatch when creating gang characters: {race} vs {faction.race}"
 
         first_name, family_name, full_name = create_name(race, sex)
+
+        #new block
+        family_name = random.choice(gang_surname_pool)
+        full_name = f"{first_name} {family_name}"
+
+
         random_cash = random.randint(350, 500)
         member = GangMember(
         name=full_name,
@@ -196,6 +229,7 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
         sex=sex,
         faction=faction,
         region=faction.region,
+        home_region=faction.region,
         location=None,
         origin=faction.region,
         status=status
@@ -208,6 +242,8 @@ def create_gang_characters(faction, all_regions):#potentially rename faction to 
         member.wallet = wallet
         #Wallets are a perfect candidate for a later ECS cleanup — but not during AI debugging
         faction.members.append(member)
+        game_state.all_characters.append(member)
+
         member.mind = Mind(owner=member, capacity=member.intelligence)
         member.personality = create_personality(member)
         member.social_memory = SocialMemory(member)

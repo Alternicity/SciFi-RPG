@@ -2,8 +2,8 @@
 import tkinter as tk
 from tkinter import ttk
 
-from GUI.widgets.sublocation_widget import build_sublocation_view_model
-
+#from GUI.widgets.sublocation_widget import build_sublocation_view_model
+from GUI.viewmodels.sublocation_viewmodel import build_sublocation_viewmodel
 from GUI.inspectors.npc.percepts.npc_percepts_panel import aggregate_display_nodes
 
 from GUI.widgets.social_group_widget import build_group_widget
@@ -14,13 +14,16 @@ from base.character import Character
 from social.social_groups import SocialGroup
 from GUI.viewmodels.character_display import get_character_display_data
 
+from GUI.widgets.sublocation_widget import render_sublocation_view
+
 def build_sublocation_entity_page(gui, parent, observer, sublocation):
 
     # clear frame
     for child in parent.winfo_children():
         child.destroy()
 
-    vm = build_sublocation_view_model(sublocation)
+    vm = build_sublocation_viewmodel(observer, sublocation)#
+    print("VM ambience:", vm.ambience)   # <-- temporary
 
     # title
     title = tk.Label(parent, text=vm.name, font=("Arial", 16, "bold"))
@@ -261,7 +264,12 @@ def build_sublocation_entity_page(gui, parent, observer, sublocation):
         text="Ambience"
     ).pack(anchor="w", padx=10, pady=(10, 0))
 
-    ambience = getattr(
+    render_sublocation_view(parent, vm)
+
+    #The build_sublocation_entity_page function should call render_sublocation_view with the vm; 
+    # the existing inline rendering can be replaced wholesale:
+
+    """ ambience = getattr(
         sublocation,
         "ambience",
         None
@@ -284,7 +292,7 @@ def build_sublocation_entity_page(gui, parent, observer, sublocation):
         ).pack(anchor="w", padx=20)
 
     if hasattr(sublocation, "ambience"):
-        print("AMBIENCE:", sublocation.ambience.vibes)
+        print("AMBIENCE:", sublocation.ambience.vibes) """
         
 
 

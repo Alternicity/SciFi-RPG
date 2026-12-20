@@ -4,7 +4,7 @@ from world.character_placement import place_character_in_sublocation
 from world.place_objects import place_object
 from actions.npc_bodily_actions import sit_on
 from world.scenarios.setup_tcX_helpers import register_scenario_npc
-
+from objects.InWorldObjects import Statue
 from world.scenarios.setup_tc5_helpers import setup_tc5_minds
 from thoughts.readers_thoughts.book_thought_injector import inject_book_thought
 from world.scenarios.tc5_data import TC5_READERS, READER_BOOK_MAP
@@ -26,7 +26,7 @@ gs = get_game_state()
 # create_civilian(...) factory extracted from create_civilian_population.
 # For now, tc5 pulls from the existing civilian pool to avoid
 # duplicating initialization logic
-
+from objects.object_spawners import spawn_statue
 """Seed the library scenario: readers seated in a reading room with books."""
     #I must exclude reserved Civilians who are used in tc2 via gamestate.is_scenario_npc or debug_npcs
 def setup_tc5_world(all_characters=None):
@@ -39,6 +39,11 @@ def setup_tc5_world(all_characters=None):
     if reading_room is None:
         print(f"[TC5] '{library.name}' has no Reading Room.")
         return
+
+    #statue = Statue()
+    place_object(spawn_statue("contemplation"), reading_room)
+    #For the Arno Brecker specifically: that's a monument theme with a danger tilt. 
+    # Add "monumental_dark": {"power": 0.6, "order": 0.4, "danger": 0.3}
 
     readers = select_tc5_readers(n=len(TC5_READERS))
     if not readers:
@@ -73,6 +78,10 @@ def setup_tc5_world(all_characters=None):
     setup_tc5_minds(readers, reading_room)
 
     _debug_dump_tc5(readers, reading_room, placed)
+
+    if all_characters:
+        from world.scenarios.tc5_ambience_test import run_tc5_ambience_test
+        run_tc5_ambience_test(all_characters)
 
 def _seat_readers(readers, reading_room):
     chairs = _find_chairs(reading_room)

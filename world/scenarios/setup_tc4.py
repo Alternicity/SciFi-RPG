@@ -3,6 +3,7 @@
 from create.create_game_state import get_game_state
 gs = get_game_state()
 
+import random
 from world.character_placement import place_character_in_sublocation
 from world.scenarios.setup_tc4_helpers import apply_gang_percept_overrides
 from social.setup_social import generate_social_network
@@ -26,13 +27,8 @@ from world.setup_backstory import setup_dead_gang
 def setup_tc4_world(all_characters):
     #I must exclude reserved GangMembers who are used in tc2 via gamestate.is_scenario_npc or debug_npcs
 
-    #the reservation is this
     gang = gs.test_world["gang"]
-    #generate_social_network(gang)
-    #get the gang details in compact form
     hq = gang.HQ
-    #alternatively:
-    #hq = gs.test_world["hq"]
     race = gang.race
 
     boss = gang.boss#we could use gang.get_leader. Does this duplicate earlier selection code? 
@@ -114,8 +110,10 @@ def setup_tc4_world(all_characters):
                     ),
                     None,
                 )
+        #trophy
         pistol = GoldPlatedPistol()
         pistol.change_ownership(boss)
+        pistol.base_ambience = {"power": 0.35, "danger": 0.2}   # recently captured, freshly displayed
         place_object(pistol, bosses_office)
         boss_desk.add_to_surface(pistol)
 
@@ -124,8 +122,6 @@ def setup_tc4_world(all_characters):
             #Add relationship with Desk
             #associate_furniture(boss_chair, boss_desk) for example
 
-    setup_tc4_minds(gang, pistol, rival_boss, rival_gang, bosses_office)#rival_gang is dead on tick 1.
-    #present for in media res backstory only
 
     office_chairs = [
         obj
@@ -214,6 +210,16 @@ def setup_tc4_world(all_characters):
                     interest=3,
                     mutual=False,
                 )
+
+    member_a, member_b = random.sample(members, 2)
+    link_relationship(member_a, member_b, relation_type="enemy",
+                    familiarity=6, trust=0, respect=1, fear=3, interest=6, mutual=False)
+    link_relationship(member_b, member_a, relation_type="enemy",
+                    familiarity=6, trust=0, respect=1, fear=3, interest=6, mutual=False)
+
+    
+    setup_tc4_minds(gang, pistol, rival_boss, rival_gang, bosses_office,
+                member_a=member_a, member_b=member_b)#rival_gang is dead on tick 1, present for in media res backstory only
 
     meeting_attendees = [
         boss,

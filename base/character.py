@@ -96,7 +96,7 @@ class Character(PerceptibleMixin, CharacterBase):
         self.effects = []  # list of effect objects
 
         self.is_peaceful_npc = False
-        self.has_plot_armour = False#rare, currently unused
+        self.has_plot_armour = False
         self.ai = ai  # added at instantiation as a component
         self.residences = []
 
@@ -134,6 +134,7 @@ class Character(PerceptibleMixin, CharacterBase):
         self.bloodstained = None  # Will hold a reference to a Character or a string of name/ID. ie whose blood?
         self.is_visibly_wounded = False
         self.overall_impression = None
+        self.aura = None
         self.appearance = {
         "race": self.race,
         "sex": self.sex,
@@ -156,7 +157,7 @@ class Character(PerceptibleMixin, CharacterBase):
 
         self.partner = partner
         self.partner_presumed_location = None
-
+        #self.perceived_ambience = None
         self.social_memory = None
 
         """ SocialMemory is a single object, not a list. self.semantic = {cat: [] for cat in MEMORY_CATEGORIES} 
@@ -192,6 +193,25 @@ class Character(PerceptibleMixin, CharacterBase):
         
         self.observation_component = None
 
+
+    def get_ambient_effect(self):
+        """Personality-driven ambience emission. Each trait is a field source."""
+        eff = {}
+        def add(k, v):
+            if v > 0: eff[k] = eff.get(k, 0.0) + v
+
+        p = self.personality
+        add("social",     max(0.0, (p.extroversion    - 10) / 20))   # 11-20 → 0.05-0.5
+        add("mystery",    max(0.0, (p.curiosity       - 10) / 20))
+        add("order",      max(0.0, (p.discipline      - 10) / 20))
+        add("peace",      max(0.0, (p.agreeableness   - 10) / 20))
+        add("danger",     max(0.0, (p.neuroticism     - 10) / 20))
+
+        # Effects modulate (Wounded → danger, Inebriated → chaos/social, Caffeine → clarity)
+        for e in self.effects:
+            for k, v in (e.get_ambient_effect() if hasattr(e, "get_ambient_effect") else {}).items():
+                add(k, v)
+        return eff
 
     def get_observable_traits(npc):
 
@@ -248,21 +268,17 @@ class Character(PerceptibleMixin, CharacterBase):
         return None
     #compatibility property. Needed bc I removed self.inventory
 
-    def get_ambience_filter(self, vibe: str) -> float:
-        """
-        Returns how receptive this character is to a given ambience vibe.
-        1.0 = neutral
-        <1.0 dampens
-        >1.0 amplifies
-        """
-        # --- base sensitivity from psy ---
-        psy_factor = min(max(self.psy / 10, 0.5), 2.0)
-
-        # --- optional personal affinities ---
+    def get_ambience_filter(self, vibe: str) -> float:#Later possibly rename to get_psy_filter
+        psy = self.psy
+        if psy >= 18:      base = 1.5
+        elif psy >= 16:    base = 1.25
+        elif psy >= 14:    base = 1.0
+        elif psy >= 12:    base = 0.8
+        elif psy >= 10:    base = 0.65
+        elif psy >= 8:     base = 0.55
+        else:              base = 0.5
         preferences = getattr(self, "ambience_preferences", {})
-        vibe_modifier = preferences.get(vibe, 1.0)
-
-        return psy_factor * vibe_modifier
+        return base * preferences.get(vibe, 1.0)
 
     def should_log_ambient_scene(self, loc, peak_tag, peak_power):
         char=self

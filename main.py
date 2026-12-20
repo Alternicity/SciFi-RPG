@@ -57,7 +57,7 @@ def main():
 
     augment_factions(factions)
     
-    main_menu(all_locations, all_characters)
+    main_menu(all_locations, all_characters)#always runs, I always select an option 
 
 
 def get_all_regions():

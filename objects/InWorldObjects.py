@@ -31,9 +31,11 @@ class ItemType(Enum):
     CONTAINER = "Container"
     FOOD = "Food"
     DRINK = "Drink"
+    DECOR = "Decor"
     PLANT = "Plant"
     JEWELLERY = "Jewellery"
     INFO_OBJECT = "Info_object"
+    WASTE = "Waste"
 
 # NOTE: The `item_type` attribute is only defined in concrete classes 
 # that directly instantiate objects (e.g., Pistol, Knife). 
@@ -51,7 +53,7 @@ valid_items = [#ATTN
 class ObjectInWorld(PerceptibleMixin):#Ultimate non character, non location base class
     is_concrete = False  # Abstract base
 
-    placement_quality: str = "neutral"  # options: "perfect", "neutral", "poor"
+    placement_quality: str = "neutral"
 
     def __init__(self, name, toughness, item_type, size, blackmarket_value,
                  price=0, damage_points=None, legality=True, quantity=1, **kwargs):
@@ -76,6 +78,9 @@ class ObjectInWorld(PerceptibleMixin):#Ultimate non character, non location base
         self.resting_on = None
 
         self.base_ambience = {}
+        """ no base_ambience read outside InWorldObjects.py." Reads go through modulated_ambience(), 
+        which reads base_ambience once and adds get_ambient_effect() """
+
         self.toughness = toughness
         self.item_type = item_type
         self.size = size
@@ -170,15 +175,43 @@ class ObjectInWorld(PerceptibleMixin):#Ultimate non character, non location base
             data = self._postprocess_percept(data, observer)
             data["_postprocessed"] = True
 
-            if hasattr(self, "name"):
-                print("=== DUP-TEST-OBJ ===", self.name, "tags:", data.get("tags"))#remove when pistol tag chain is fixed
+            """ if hasattr(self, "name"):
+                print("=== DUP-TEST-OBJ ===", self.name, "tags:", data.get("tags")) """
+                #will show SmartPhone
 
         return data
+    
+    @property
+    def placement_quality(self):
+        return getattr(self, "_placement_quality", "neutral")
+
+    @placement_quality.setter
+    def placement_quality(self, value):
+        self._placement_quality = value
 
 
-    def modulated_ambience(self) -> Dict[str, float]:
+    def modulated_ambience(self):
+        """Canonical ambience entry point. base_ambience + get_ambient_effect()."""
+        total = dict(self.base_ambience or {})
+        effect = self.get_ambient_effect() or {}
+        for k, v in effect.items():
+            total[k] = total.get(k, 0.0) + v
+        return total
+
+    def get_ambient_effect(self):
+        """Override in subclasses. Returns dict[str, float]. Default: nothing.
+        MUST start from dict(getattr(self, 'base_ambience', {}) or {}) and add to it,
+        not replace it — callers (modulated_ambience, compute_raw_location_ambience)
+        rely on base_ambience being the floor.
+        
+        """
+
+        return {}
+
+    """ def modulated_ambience(self) -> Dict[str, float]:
         modifier = {"perfect": 1.2, "neutral": 1.0, "poor": 0.7}.get(self.placement_quality, 1.0)
-        return {k: v * modifier for k, v in self.base_ambience.items()}
+        return {k: v * modifier for k, v in self.base_ambience.items()} """
+
     
 #It's probably cleaner and safer if all items that go in inventory have quantity by default (even if quantity=1 for weapons).
 
@@ -577,6 +610,24 @@ class Container:
         self.is_open = is_open
         self.is_transparent = is_transparent
 
+    """ Don't add get_ambient_effect to Container — Container isn't an ObjectInWorld, 
+    so it doesn't participate in modulated_ambience / the percept hook. It just provides the content sum.
+    The object (Vase/Pot) is what emits. This keeps Container a pure mixin (contents storage + iteration),
+    not a half-entity. """
+
+    def get_content_ambience(self) -> dict[str, float]:
+        """Summed ambience of contents. Caller (ObjectInWorld.get_ambient_effect)
+        blends this with the container's own base_ambience."""
+        total = {}
+        for item in self.contents:
+            if not hasattr(item, "modulated_ambience"):
+                continue
+            for k, v in item.modulated_ambience().items():
+                total[k] = total.get(k, 0.0) + v
+        return total
+    """ Container.get_content_ambience() returns the sum; ObjectInWorld.get_ambient_effect() combines. 
+    The naming distinguishes "what's in the box" from "what the box-as-object emits." """
+
     def visible_contents(self, observer=None):
         if self.is_open or self.is_transparent:
             return self.contents
@@ -595,11 +646,35 @@ class Container:
 class ToyBox(Container):
     def __repr__(self):
         return f"ToyBox({len(self.contents)} bricks)"
-
+    
+    def get_ambient_effect(self):
+        total = {}
+        for k, v in self.get_content_ambience().items():
+            total[k] = total.get(k, 0.0) + v
+        return total
 
 class MarbleBag(Container):
     def __repr__(self):
         return f"MarbleBag({len(self.inventory)} marbles)"
+
+    
+    def get_ambient_effect(self):
+        total = {}
+        for k, v in self.get_content_ambience().items():
+            total[k] = total.get(k, 0.0) + v
+        return total
+    
+
+class ArmsLocker(Container):
+    def __repr__(self):
+        return f"ArmsLocker({len(self.inventory)} weapons)"
+
+    
+    def get_ambient_effect(self):
+        total = {}
+        for k, v in self.get_content_ambience().items():
+            total[k] = total.get(k, 0.0) + v
+        return total
 
     # 💸 MONEY VARIABLE NAMING CONVENTION (Standardized for RPG Project)
 #
@@ -657,13 +732,11 @@ class Vase(ObjectInWorld, Container):
         }
         self.symbolism = ["grace", "containment", "ritual"]
 
-    def compute_ambience_from_contents(self):
-        ambience = self.base_ambience.copy()
-        for item in self.inventory:
-            if hasattr(item, "modulated_ambience"):
-                for k, v in item.modulated_ambience().items():
-                    ambience[k] = ambience.get(k, 0) + v
-        return ambience
+    def get_ambient_effect(self):
+        total = {}
+        for k, v in self.get_content_ambience().items():
+            total[k] = total.get(k, 0.0) + v
+        return total
 
     def get_percept_data(self, observer=None):
         base = super().get_percept_data(observer)
@@ -712,6 +785,12 @@ class Pot(ObjectInWorld, Container):
         if material == "ceramic":
             self.symbolism.append("rustic")
 
+    def get_ambient_effect(self):
+        total = {}
+        for k, v in self.get_content_ambience().items():
+            total[k] = total.get(k, 0.0) + v
+        return total
+    
     def get_percept_data(self, observer=None):#deprecated approach
         
         base = super().get_percept_data(observer)
@@ -743,7 +822,7 @@ class Statue(ObjectInWorld):
         super().__init__(
             name=f"{material.title()} Statue",
             toughness=Toughness.DURABLE,
-            item_type="decor",
+            item_type=ItemType.DECOR,
             size=Size.LARGE,
             blackmarket_value=150,
             price=200,

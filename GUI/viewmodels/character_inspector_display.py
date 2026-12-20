@@ -1,4 +1,4 @@
-# GUI/viewmodels/character_inspector_display.py
+# GUI.viewmodels.character_inspector_display.py
 from dataclasses import dataclass, field
 from status import get_primary_status_display
 from social.social_phrases import phrase_for_relation
@@ -19,9 +19,21 @@ def get_character_inspector_data(npc, observer=None):
     Pure data assembly for the NPC inspector (right panel).
     Semantic percept -> labeled sections. Rendering is the caller's job.
     """
+    #sections: list[InspectorSection] = []
+    sections = []
+
+    #added:
+    summary = None
+    if observer is not None:
+        summary = phrase_for_relation(observer, npc)
+    status_line = str(get_primary_status_display(npc))
+    if summary:
+        status_line = f"{status_line} — {summary}"
+    sections.insert(0, InspectorSection(label="Status", value=status_line))
+
     percept = npc.get_percept_data(observer=observer)
 
-    sections: list[InspectorSection] = []
+
 
     # Observed traits (rendered as a single comma-joined line, matching old behavior)
     observable = percept.get("observable_traits", [])
@@ -99,17 +111,16 @@ def get_character_inspector_data(npc, observer=None):
                 value=f"{rel.affection}  Fear: {rel.fear}",
             ))
 
-        if rel.past_types:
-            sections.append(InspectorSection(
-                label="Previously",
-                value=", ".join(rel.past_types),
-            ))
     else:
         sections.append(InspectorSection(label="Relation", value="unknown"))
 
 
-    status_text = get_primary_status_display(npc)
-    sections.append(InspectorSection(label="Status", value=str(status_text)))
+
+    # render perceived vibes in the inspector
+
+
+    """ status_text = get_primary_status_display(npc)
+    sections.append(InspectorSection(label="Status", value=str(status_text))) """
 
     # TODO: access_component is a simulation object; eventually via percept.
     access = getattr(npc, "access_component", None)

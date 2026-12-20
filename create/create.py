@@ -5,7 +5,6 @@ import traceback
 
 from loader import get_corp_names_filepath, load_corp_names
 from base.character import  Character
-from base.location import Location
 from location.locations import Shop, CorporateStore, Stash, Region, VacantLot, HQ, MunicipalBuilding
 from characters import (Boss, Captain, VIP, RiotCop,
                          CorporateAssasin, GangMember,
@@ -15,13 +14,10 @@ from faction import Corporation, Gang, State
 from goals import Goal
 from location.location_security import Security #greyed, not access currently
 from visual_effects import loading_bar, RED, color_text
-from typing import List, Dict, Union
 import os
-from display.display import display_sellers
 from character_creation_funcs import create_all_characters
 import random
 from debug_utils import debug_print
-from create.create_sublocations import setup_hq_sublocations
 from region.region_flavor import REGION_CULTURAL_ADJECTIVES
 from customize.customize_hq_for_owner import customize_hq_for_owner
 logging.basicConfig(
@@ -29,9 +25,6 @@ logging.basicConfig(
     format="%(levelname)s:%(message)s"
 )
 from create.gang_name_data import RACE_NAME_LOOKUP
-
-def create_object(data):
-    pass
     
 def create_regions():
     from create.create_game_state import get_game_state
@@ -193,11 +186,9 @@ def create_corp_factions(num_corps, all_regions):
 
     corporations = []
     
-    
     used_first_parts = set()
 
     CORP_NAMES_FILE = get_corp_names_filepath()
-
 
     if os.path.exists(CORP_NAMES_FILE):#this wil ned to be kept
         first_parts, second_parts = load_corp_names(CORP_NAMES_FILE)#this wil need to go

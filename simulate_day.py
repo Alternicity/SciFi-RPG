@@ -12,7 +12,7 @@ from memory.memory_entry import RegionKnowledge
 from memory.social.social_memory import SocialMemory
 from memory.ambience_utils import update_ambient_scene_memory
 from character_thought import Thought
-from ambience.ambience_and_psy_utils import compute_location_ambience
+from ambience.ambience_and_psy_utils import compute_raw_location_ambience
 from debug_utils import debug_print
 from base.character import Character
 from employment.employment import update_employee_presence
@@ -39,11 +39,6 @@ def simulate_hours(all_characters, num_ticks=1, debug_character=None):#current t
                 # --- WORLD STATE CHECK (diagnostic) ---
                 if npc.location and isinstance(npc.location, Cafe):#using Cafe here is very specific, and will not generalize
                     loc = npc.location
-                    """ print(
-                        f"[WORLD CHECK] npc={npc.name} "
-                        f"loc_id={id(loc)} "
-                        f"chars={[ (c.name, id(c)) for c in loc.characters_there ]}"
-                    ) """
 
                 #npc._observed_this_tick = False
                 begin_npc_turn(npc)
@@ -83,33 +78,39 @@ def simulate_hours(all_characters, num_ticks=1, debug_character=None):#current t
                 # --- Ambience Influence + Social Vibe Logging ---
                 #This framework sets the stage for scene-level emergent stories, largely un developed
                 for loc in game_state.all_locations:
-                    for char in getattr(loc, "characters_there", []):
+                    if not getattr(loc, "characters_there", None):#does this mean that the location will have 0 ambience if there are no npcs present?
+                        continue# nobody present to perceive; raw queries elsewhere still work
+
+                    raw = compute_raw_location_ambience(loc)   # observer-free now
+                    for char in loc.characters_there:
                         if not hasattr(char, "mind") or not hasattr(char, "psy"):
                             continue
+                        perceived = raw.absorb(char)               # cheap per-character filter
 
-                        perceived = compute_location_ambience(loc, observer=char)
-                        if not perceived:
-                            continue
+                        char.perceived_ambience = perceived or None
+                        """ Replace with a class when a second consumer (the Psy tab, the inspector) actually needs 
+                        location/tick and you find yourself duplicating the metadata at three call sites. """
 
-                        # 1. Add ambient thoughts
-                        for tag, power in perceived.items():
+                        for tag, power in perceived.vibes.items():
                             if power > 0.1:
                                 char.mind.add_thought(Thought(
                                     subject="Ambience",
                                     content=f"This place feels {tag}",
                                     urgency=round(power * 10),
-                                    tags=["ambience", tag]
+                                    tags=["ambience", tag],
                                 ))
-                                npc.mind.remove_thought_by_content("No focus")
+                                char.mind.remove_thought_by_content("No focus")
 
                         # 2. Log peak vibe
                         peak_tag, peak_power = max(perceived.items(), key=lambda x: x[1], default=("none", 0))
 
                         # 3. Capture social snapshot
                         #This logic also encapsulated as a func in social_utils
-                        social = char.mind.memory.semantic.get("social")#not a SocialMemory, update to address this
-                        assert isinstance(social, SocialMemory), f"{npc.name} has invalid social memory, from simulate_hours"
-
+                        social = getattr(char, "social_memory", None)
+                        if social is None:
+                            print(f"WARNING: {char.name} has no social_memory; skipping snapshot")
+                            continue
+                        
                         if not social:
                             continue
 
@@ -121,7 +122,9 @@ def simulate_hours(all_characters, num_ticks=1, debug_character=None):#current t
                             if other is char:
                                 continue
 
-                            rel = social.get_relation(other)
+                            rel = social.peek_relation(other)   # <-- read-only intent
+                            if rel is None:
+                                continue
 
                             if rel.current_type == "friend":
                                 friends_present.append(other.name)

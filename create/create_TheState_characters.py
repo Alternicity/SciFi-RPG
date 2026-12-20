@@ -19,6 +19,7 @@ from create.create_personality import create_personality
 from augment.augment_character import augment_character
 from world.scenarios.economy.setup_normal_economy import register_employee
 from memory.social.social_memory import SocialMemory
+
 def create_TheState_characters(faction):
     from faction import State
 
@@ -44,7 +45,7 @@ def create_TheState_characters(faction):
         #todo: check where the VIP characters actually start the game
 
         # Create and set things for VIP
-        race = faction.race#desgin choice - what is the States race, ie, 100% Terran? Hard code that here?
+        race = faction.race
         sex = random.choice(Character.VALID_SEXES)
         #assert race == faction.race, f"Race mismatch when creating State characters: {race} vs {faction.race}"
 
@@ -60,6 +61,7 @@ def create_TheState_characters(faction):
             sex=sex,
             faction=faction,
             region=faction.region,
+            home_region=faction.region,
             location=building,
             
             status=status,
@@ -68,6 +70,7 @@ def create_TheState_characters(faction):
         faction.state_staff.append(vip)
         faction.members.append(vip)
         game_state.all_VIPs.append(vip)
+        game_state.all_characters.append(vip)
         game_state.add_state_staff(vip)
         state_staff.append(vip)
         faction.region.characters_there.append(vip)
@@ -118,7 +121,7 @@ def create_TheState_characters(faction):
     ]:
 
         for _ in range(count):
-            #set race here
+
             from config import STATE_RACE
             race = STATE_RACE
             sex = random.choice(["male", "female"])
@@ -137,6 +140,7 @@ def create_TheState_characters(faction):
                 sex=sex,
                 faction=faction,
                 region=faction.region,
+                home_region=faction.region,
                 location=building,
                 
                 status=status
@@ -147,6 +151,9 @@ def create_TheState_characters(faction):
             state_staff.append(person)
             faction.members.append(person)
             faction.region.characters_there.append(person)
+
+            game_state.all_characters.append(person)
+
             person.mind = Mind(owner=person, capacity=person.intelligence)
             person.personality = create_personality(person)
             person.social_memory = SocialMemory(person)
@@ -215,6 +222,7 @@ def create_TheState_characters(faction):
                 sex=sex,
                 faction=faction,
                 region=faction.region,
+                home_region=faction.region,
                 location=copshop,
                 status=status
             )
@@ -224,6 +232,9 @@ def create_TheState_characters(faction):
             game_state.add_state_staff(cop)
             state_staff.append(cop)
             faction.region.characters_there.append(cop)
+            game_state.all_characters.append(cop)
+
+
             cop.mind = Mind(owner=cop, capacity=cop.intelligence)
             cop.personality = create_personality(cop)
             cop.social_memory = SocialMemory(cop)

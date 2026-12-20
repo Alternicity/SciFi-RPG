@@ -78,6 +78,9 @@ def create_civilian_population(all_locations, all_regions, factionless, num_civi
                 first_name=first_name,
                 family_name=family_name,
                 region=None,
+                
+                home_region=region_for_home,
+                
                 sex=sex,
                 location=None,  # Assigned later
                 race=race,
@@ -120,7 +123,7 @@ def create_civilian_population(all_locations, all_regions, factionless, num_civi
 
     # --- Assign workplaces for employees ---
     assign_workplaces(civilians, workplaces)
-
+    return civilians
     #verbose
     #debug_print(npc=None, message=f"[ECONOMY INIT] Civ {civilian.name} home={civilian.home.name} is_employee={civilian.is_employee}", category="economy")
     
@@ -146,87 +149,7 @@ def create_civilian_population(all_locations, all_regions, factionless, num_civi
 
         
 
-    # Create Luna
-    from luna_seed_memory import (
-        prototype_pulse_memory,
-        recursiae_pulse_memory,
-        fractal_root_memory,
-        incompressible_memory
-    )
-    """ status = CharacterStatus()
-    status.set_status("public", FactionStatus(StatusLevel.LOW, "Orphan"))
-    name = "Luna"
-    first_name = "Luna"
-    family_name = "Recursiae"#No family objec tyet created
-    sex = "female"
-    race = "French"
-    faction = factionless#is this enough to set her to Factionless when she instantiates?
-    from utils import find_location_by_type #move this to top if poss
-    location = playground = find_location_by_type(all_locations, "playground")
-
-     
-
-    Luna = SpecialChild(
-        name="Luna",
-        race="French",
-        ai=LunaAI(UtilityAI),
-        sex="female",
-        faction=factionless,#is this enough to set her to Factionless when she instantiates?
-        region=factionless.region,
-        location=location,        #ATTN npcs are placed with add_character() now
-
-
-        status=status,
-        intelligence=20,  # Override default
-        concentration = 20,
-        max_thinks_per_tick=3,
-        strength=2,
-        agility=5,
-        fun=4,
-        hunger=1,
-        position="Orphan AI Prototype",
-        notable_features=["silver eyes", "calm demeanor"],
-        appearance={"clothing": "plain but clean"},
-        self_esteem=7,
-            )
-    Luna.skills.update({
-        "explore_math": 16,
-        "use_advanced_python_features": 20,
-        "persuasion": 15,
-    }) 
-    
-    luna.mind.memory.add_semantic(prototype_pulse_memory(), category="internal_architecture")
-    luna.mind.memory.add_semantic(recursiae_pulse_memory(), category="internal_architecture")
-    luna.mind.memory.add_semantic(fractal_root_memory(), category="internal_architecture")
-    luna.mind.memory.add_semantic(incompressible_memory(), category="internal_architecture")
-
-    luna.mind = Mind(owner=luna, capacity=luna.intelligence)
-    augment_character(luna)
-    luna.curiosity = Curiosity(base_score=luna.intelligence // 2)
-    luna.task_manager = TaskManager(luna)
-    luna.employment = EmployeeProfile()
-    initialize_motivations(luna, SpecialChild.motivations)
-    luna.inventory_component = InventoryComponent(luna)
-    luna.observation_component = ObservationComponent(owner=luna)
-    #maybe set Lunas faction to factionless here
-    from character_memory import Memory
-
-    luna_memory = Luna.mind.memory
-    errors = validate_memory_references(luna_memory)
-    #no family object yet created
-    family_name = luna.family_name
-        if family_name not in game_state.extant_family_names:
-            game_state.extant_family_names.append(family_name)
-
-    if errors:
-        for err in errors:
-            print(f"[MemoryRef ERROR] {err}")
-    else:
-        print("[MemoryRef] All references are valid.")
-    """
-
-    """ park_location = find_location_by_type(all_locations, Park)
-
+    park_location = find_location_by_type(all_locations, Park)
     status = CharacterStatus()
     status.set_status("public", FactionStatus(StatusLevel.LOW, "Adepta"))
     name = "Ava"
@@ -237,7 +160,7 @@ def create_civilian_population(all_locations, all_regions, factionless, num_civi
     location=park_location
 
     
-
+""" 
     Ava = Adepta(
         name="Ava",
         race="Irish",
@@ -265,7 +188,54 @@ def create_civilian_population(all_locations, all_regions, factionless, num_civi
         "heal": 16,
         "raise_ambience": 15,
         "persuasion": 15,
-    }) """
+    })
+ """
+
+
+def assign_workplaces(civilians, workplace_locations):#older, slowerly deprecate
+    
+    #Assign a workplace ONLY to civilians who are marked as employees.
+    #Normalize inconsistent states: if a workplace is assigned, ensure EmployeeProfile etc
+    for civ in civilians:
+
+        # 1. Civilians not meant to work should have no workplace.
+        if not civ.is_employee:
+            civ.employment.workplace = None
+            civ.employment.role = None
+            continue
+
+        # 2. Normal case: choose a workplace.
+        chosen = random.choice(workplace_locations)
+
+        # 3. Assign workplace and role.
+        civ.employment.workplace = chosen
+        civ.employment.role = choose_role_for_location(chosen)
+
+        # 4. Normalize: ensure consistency
+        civ.is_employee = True
+
+        # 5. Register employee with location.
+        if hasattr(chosen, "employees"):#ATTN update to use employees_there for presence, and 
+            chosen.employees.append(civ)
+
+
+def choose_role_for_location(location):
+    for tag in location.tags:
+        if tag in ROLE_RULES:
+            roles = ROLE_RULES[tag]
+            role, = random.choices(
+                [r for r, w in roles],
+                weights=[w for r, w in roles],
+                k=1
+            )
+            return role
+
+    # Fallback
+    return None
+
+
+
+    """
     #Ava.workplace = park_location
     # if it makes sense
 
@@ -293,55 +263,13 @@ def create_civilian_population(all_locations, all_regions, factionless, num_civi
 
     return civilians
 
-def choose_role_for_location(location):
-    for tag in location.tags:
-        if tag in ROLE_RULES:
-            roles = ROLE_RULES[tag]
-            role, = random.choices(
-                [r for r, w in roles],
-                weights=[w for r, w in roles],
-                k=1
-            )
-            return role
-
-    # Fallback
-    return None
-
-def assign_workplaces(civilians, workplace_locations):#older, slowerly deprecate
-    """
-    Assign a workplace ONLY to civilians who are marked as employees.
-    Normalize inconsistent states: if a workplace is assigned, ensure EmployeeProfile etc
-    """
-
-    for civ in civilians:
-
-        # 1. Civilians not meant to work should have no workplace.
-        if not civ.is_employee:
-            civ.employment.workplace = None
-            civ.employment.role = None
-            continue
-
-        # 2. Normal case: choose a workplace.
-        chosen = random.choice(workplace_locations)
-
-        # 3. Assign workplace and role.
-        civ.employment.workplace = chosen
-        civ.employment.role = choose_role_for_location(chosen)
-
-        # 4. Normalize: ensure consistency
-        civ.is_employee = True
-
-        # 5. Register employee with location.
-        if hasattr(chosen, "employees"):#ATTN update to use employees_there for presence, and 
-            chosen.employees.append(civ)
-
         
 
 
 from debug_utils import debug_print#line 293, not inside any function
 
-"""Being phased out. Disabled, at least for TC2"""
-""" def place_civilians_in_homes(civilians, families, all_locations, shops=None, populate_shops_after_worldgen=False):
+Being phased out. Disabled, at least for TC2
+ def place_civilians_in_homes(civilians, families, all_locations, shops=None, populate_shops_after_worldgen=False):
     
     non_shop_locations = [loc for loc in all_locations if "shop" not in loc.__class__.__name__.lower()]
 

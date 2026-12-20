@@ -10,7 +10,7 @@ from location.location_security import can_access_sublocation
 If you need characters → pass references as "Character" type hints under TYPE_CHECKING """
 
 from character_components.observation_component import can_perceive_sublocation
-
+from  ambience.ambience import Ambience
 
 class LocationItems:
     def __init__(self):
@@ -25,10 +25,10 @@ class Location(LocationBase):
     wealth_tier: str = "Normal"
     items: LocationItems = field(default_factory=LocationItems)
     is_shakedown_target: bool = False
-    
+    ambience: Ambience = field(default_factory=Ambience)#default_factory
     owner: Optional[Any] = None      # compatibility
     ownership: Optional[Any] = None  # future ECS component
-
+    description: Optional[Any] = None
     parent_location: Optional['Location'] = None
 
     sublocations: List['Location'] = field(default_factory=list)
@@ -39,11 +39,7 @@ class Location(LocationBase):
     tags: list[str] = field(default_factory=list)
     menu_options: List[str] = field(default_factory=list)
     security = None#?
-    #security: Optional[Any] = None
 
-    #remove
-    #objects_present: list[Any] = field(default_factory=list)
-    #objects_present now lives in LocationItems
     
     robbable: bool = False
     is_open: bool = True
@@ -71,12 +67,33 @@ class Location(LocationBase):
         super().__init__(self.name, tags=getattr(self, "tags", None))
         # initialise structured items container
         #self.items = LocationItems()
-        print(">>> Location.__post_init__ CALLED for", self)
+
+        #print(">>> Location.__post_init__ CALLED for", self)
 
         """ With dataclasses, the canonical pattern is:
         define the field with init=False
         initialise it in __post_init__
         This is exactly what __post_init__ is for """
+
+    def get_percept_data(self, observer=None):
+        accessible = True
+        visible = True
+        
+        data = {
+            "name": self.name,
+            "description": self.name,
+            "type": self.__class__.__name__,
+            "origin": self,
+            "accessible": accessible,
+            "visible": visible,
+            "tags": list(getattr(self, "tags", [])),
+        }
+        if hasattr(self, "_postprocess_percept"):
+            data = self._postprocess_percept(data, observer)
+            data["_postprocessed"] = True
+        return data
+
+
 
     @property
     def social_tables(self):
@@ -127,10 +144,6 @@ class Location(LocationBase):
         return self.menu_options  # No need to involve dynamic_options here
 
     
-    def __post_init__(self):
-        # Is this needed? It looks like a duplicate
-        pass
-    
     def get_front_of_house_staff(self):
         staff = []
         for c in self.characters_there:
@@ -143,10 +156,10 @@ class Location(LocationBase):
 
 
     def update_dynamic_ambience(self):
-        employees = self.employees_there if isinstance(self, WorkplaceMixin) else []
+        employees = self.employees_there if isinstance(self, WorkplaceMixin) else []#was originally designed to use Cafe as a test case
         total_fun = sum(c.fun for c in self.characters_there + employees)#add the locations fun
 
-        self.ambience.vibes["fun"] = min(total_fun / 100, 1.0)  # normalize to 0-1
+        self.ambience.vibes["fun"] = min(total_fun / 100, 1.0)  # normalize to 0-1 (Not set in stone)
         if len(self.characters_there) > 3:
             self.ambience.vibes["social"] = 0.4 + len(self.characters_there) * 0.05
 
@@ -214,24 +227,38 @@ class Sublocation(Location, PerceptibleMixin):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.accessible_roles = []
+        """ This is a hand-written __init__ on a class whose parents are dataclasses. 
+        LunaSanctum is a @dataclass and inherits from this non-dataclass __init__. 
+        That works today (your run is clean), but it's fragile — a hand-rolled __init__ that calls
+        super().__init__(*args, **kwargs) will get whatever the dataclass machinery generates for Location,
+        and if anyone adds a required field to Location it can silently mis-order. 
+        The standard pattern is to let @dataclass generate __init__ and use __post_init__ for side effects: """
+
+        """ @dataclass
+        class Sublocation(Location, PerceptibleMixin):
+            accessible_roles: list = field(default_factory=list)
+
+            def __post_init__(self):
+                super().__post_init__() """   # if Location has one
     
     def get_percept_data(self, observer=None):
         accessible = True
         visible = True
-        can_see_parent_location = False
-
         if observer:
-
             accessible = can_access_sublocation(observer, self)
             visible = can_perceive_sublocation(observer, self)
 
-        return {
+        data = {
             "name": self.name,
             "description": self.name,
             "type": "Sublocation",
             "origin": self,
-            "accessible": getattr(self, "accessible", True),
-            "visible": visible,
             "accessible": accessible,
+            "visible": visible,
             "parent": getattr(self.parent_location, "name", None),
+            "tags": list(getattr(self, "tags", [])),
         }
+        if hasattr(self, "_postprocess_percept"):
+            data = self._postprocess_percept(data, observer)
+            data["_postprocessed"] = True
+        return data

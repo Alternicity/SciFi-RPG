@@ -26,10 +26,10 @@ context cascades ("If I know X, I recall Y") """
 # Each semantic category holds a homogeneous list of objects.
 # Map category -> expected type, when ambiguous.
 MEMORY_CATEGORIES = [
-    "events", "region_knowledge", "people", "awakening", "social", "employment", "gangs", "services", "stressors",
+    "events", "region_knowledge", "people", "awakening", "employment", "gangs", "services", "stressors",
     "memory_entries", "enemies", "Objects", "procedures", "internal_architecture", "authority",
     "shop_knowledge", "food_locations", "work", "knowledge", "book_knowledge", "place"
-]
+]#used to have "social", - might need to be re-introduced for social episodic or semantic memory objects.
 
 #this looks giid but leaves: KnowledgeMemory ,SocialMemory marked not defined
 """ SEMANTIC_CATEGORY_TYPES = {

@@ -20,6 +20,7 @@ class Weapon(ObjectInWorld):
         self.user = None        # Currently wielding the weapon
         self.history = []  # List of (character, event_type, timestamp)
         self.is_weapon = True
+        self.base_ambience = {"danger": 0.1}
     @property
     def tags(self):
         return super().tags + ["weapon"]

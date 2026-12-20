@@ -161,7 +161,7 @@ def get_region_for_location(location, all_regions):
         if location.region == region.name or location.region == region:
             
             return region
-    print(f"🟣🟢 No matching region found for location: {location.name} with region = {location.region}")
+    print(f"No matching region found for location: {location.name} with region = {location.region}")
     return None
 
 def normalize_location_regions(all_locations, all_regions):

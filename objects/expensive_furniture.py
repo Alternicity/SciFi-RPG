@@ -13,7 +13,7 @@ class ExpensiveDesk(Desk):
             toughness=Toughness.DURABLE,
 
         )
-        #self.occupied_by = None
+
         self.base_ambience = {"knowledge": 0.3, "organization": 0.4, "power": 0.5}
 
         @property
